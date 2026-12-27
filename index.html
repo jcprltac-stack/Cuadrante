@@ -7,7 +7,6 @@
 <title>Mi Cuadrante 2027 · Convenio AC</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<style id="printPageStyle">@page{size:A4 landscape;margin:8mm}</style>
 <style>
 :root{--bg:#f1f5f9;--card:#fff;--pri:#173d56;--acc:#176486;--txt:#183449;--mut:#64748b}
 *{box-sizing:border-box}
@@ -66,125 +65,100 @@ details summary{cursor:pointer;font-weight:700;padding:4px 0}
 .badge{display:inline-block;background:#fef08a;color:#854d0e;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;margin-top:6px}
 .guide{font-size:12.5px;line-height:1.5;margin-top:8px}
 .guide ul{margin:4px 0 8px 18px;padding:0}
-#printArea{display:none}
-@media print{
-  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
-  body{background:#fff;padding:0;margin:0}
-  #appRoot{display:none!important}
-  #printArea{display:block!important;color:var(--txt)}
-  .ph{margin-bottom:6px;border-bottom:1px solid #cbd5e1;padding-bottom:4px}
-  .ph h1{margin:0;font-size:15pt;color:var(--pri)}
-  .pm{font-size:8pt;line-height:1.35;margin-top:2px}
-  .pygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 8px}
-  .pmini h3{margin:0 0 2px;font-size:8.5pt;color:var(--pri)}
-  .pmini .grid{gap:1.5px}.pmini .wk{font-size:6.5pt}
-  .pmini .day{min-height:18px;font-size:6.8pt;padding:1px 2px;border-radius:2px;align-items:flex-start}
-  .pmini .day .cd{font-size:6.5pt}.pmini .day .tag{font-size:5pt;padding:0 2px}
-  .pmonth .grid{gap:4px;margin-top:8px}.pmonth .wk{font-size:10pt}
-  .pmonth .day{min-height:64px;font-size:10pt;padding:4px;border-radius:5px;align-items:flex-start}
-  .pmonth .day .cd{font-size:10pt}.pmonth .day .tag{font-size:7.5pt}
-  .pev{margin-top:12px;font-size:9pt}.pev h3{margin:0 0 6px;font-size:10.5pt;color:var(--pri)}
-  .pev table{width:100%;border-collapse:collapse}
-  .pev th,.pev td{border:1px solid #cbd5e1;padding:4px 6px;text-align:left}
-  .pev th{background:#f1f5f9}
-  .pf{margin-top:6px;font-size:7.5pt;color:#475569;border-top:1px solid #e2e8f0;padding-top:3px}
-}
 </style>
 </head>
 <body>
-<div id="appRoot">
-  <header>
-    <h1>MI CUADRANTE 2027 · VIII CONVENIO</h1>
-    <div class="sub" id="hdrSub"></div>
-  </header>
-  <main>
-    <section class="card">
-      <div class="lbar" id="lbar"></div>
-      <div class="sgrid" id="sgrid"></div>
-      <div class="vbox" id="vbox"></div>
-    </section>
-    <section class="card">
-      <div class="bar">
-        <button type="button" id="vMon" class="acttab">Vista Mes</button>
-        <button type="button" id="vYear" class="sec">Vista Año</button>
-        <select id="mSel" style="flex:1;min-width:120px"></select>
-        <button type="button" id="pMon" class="pdf">PDF Mes (A4)</button>
-        <button type="button" id="pYear" class="pdf">PDF Año (A4)</button>
+<header>
+  <h1>MI CUADRANTE 2027 · VIII CONVENIO</h1>
+  <div class="sub" id="hdrSub"></div>
+</header>
+<main>
+  <section class="card">
+    <div class="lbar" id="lbar"></div>
+    <div class="sgrid" id="sgrid"></div>
+    <div class="vbox" id="vbox"></div>
+  </section>
+  <section class="card">
+    <div class="bar">
+      <button type="button" id="vMon" class="acttab">Vista Mes</button>
+      <button type="button" id="vYear" class="sec">Vista Año</button>
+      <select id="mSel" style="flex:1;min-width:120px"></select>
+      <button type="button" id="pMon" class="pdf">PDF Mes (A4)</button>
+      <button type="button" id="pYear" class="pdf">PDF Año (A4)</button>
+    </div>
+    <div class="brushes" id="brushes"></div>
+    <div class="hint" id="hint"></div>
+    <div id="dpanel" class="dpanel" style="display:none">
+      <strong id="dTitle" style="display:block"></strong>
+      <small id="dBase" style="color:var(--mut);display:block;margin-bottom:6px"></small>
+      <div class="fgrid">
+        <div class="fld">
+          <label>Turno realizado</label>
+          <select id="dShift">
+            <option value="BASE">Turno base</option><option value="M">M · Mañana</option><option value="T">T · Tarde</option><option value="N">N · Noche</option><option value="O">O · Ordinaria</option><option value="I">I · Intensiva (6,5h)</option><option value="D">D · Descanso</option><option value="V">V · Vacaciones</option><option value="AJ">AJ · Ajuste</option><option value="BD">BD · Bolsa días (Art.38)</option><option value="DF">DF · Desc. Form. 16h (Art.17)</option><option value="L">L · Licencia retribuida</option>
+          </select>
+        </div>
+        <div class="fld"><label>Extras (horas)</label><input type="number" id="dExH" min="0" max="24" value="0"></div>
+        <div class="fld"><label>Extras (min)</label><input type="number" id="dExM" min="0" max="59" value="0"></div>
+        <div class="fld"><label>Compensación extras (Art.32)</label><select id="dExMode"><option value="pay">Cobrar al 175%</option><option value="rest">Descansar (×1,5 h)</option></select></div>
+        <div class="fld"><label>Cambio empresa s/preaviso</label><select id="dPlus40"><option value="0">No</option><option value="1">Sí (+40 € Art.47)</option></select></div>
+        <div class="fld" style="grid-column:1/-1"><label>Nota / Cambio / Licencia</label><input type="text" id="dNote" placeholder="Ej: Cambio con Juan, vengo en descanso..."></div>
       </div>
-      <div class="brushes" id="brushes"></div>
-      <div class="hint" id="hint"></div>
-      <div id="dpanel" class="dpanel" style="display:none">
-        <strong id="dTitle" style="display:block"></strong>
-        <small id="dBase" style="color:var(--mut);display:block;margin-bottom:6px"></small>
-        <div class="fgrid">
-          <div class="fld">
-            <label>Turno realizado</label>
-            <select id="dShift">
-              <option value="BASE">Turno base</option><option value="M">M · Mañana</option><option value="T">T · Tarde</option><option value="N">N · Noche</option><option value="O">O · Ordinaria</option><option value="I">I · Intensiva (6,5h)</option><option value="D">D · Descanso</option><option value="V">V · Vacaciones</option><option value="AJ">AJ · Ajuste</option><option value="BD">BD · Bolsa días (Art.38)</option><option value="DF">DF · Desc. Form. 16h (Art.17)</option><option value="L">L · Licencia retribuida</option>
-            </select>
-          </div>
-          <div class="fld"><label>Extras (horas)</label><input type="number" id="dExH" min="0" max="24" value="0"></div>
-          <div class="fld"><label>Extras (min)</label><input type="number" id="dExM" min="0" max="59" value="0"></div>
-          <div class="fld"><label>Compensación extras (Art.32)</label><select id="dExMode"><option value="pay">Cobrar al 175%</option><option value="rest">Descansar (×1,5 h)</option></select></div>
-          <div class="fld"><label>Cambio empresa s/preaviso</label><select id="dPlus40"><option value="0">No</option><option value="1">Sí (+40 € Art.47)</option></select></div>
-          <div class="fld" style="grid-column:1/-1"><label>Nota / Cambio / Licencia</label><input type="text" id="dNote" placeholder="Ej: Cambio con Juan, vengo en descanso..."></div>
-        </div>
-        <div id="rWarn" class="badge" style="display:none">Venir en descanso/festivo: suma +1 jornada extra al total trabajado.</div>
-        <div class="bar" style="margin-top:10px;margin-bottom:0">
-          <button type="button" id="dSave">Guardar</button>
-          <button type="button" id="dClear" class="sec">Limpiar día</button>
-          <button type="button" id="dClose" class="sec">Cerrar</button>
-        </div>
+      <div id="rWarn" class="badge" style="display:none">Venir en descanso/festivo: suma +1 jornada extra al total trabajado.</div>
+      <div class="bar" style="margin-top:10px;margin-bottom:0">
+        <button type="button" id="dSave">Guardar</button>
+        <button type="button" id="dClear" class="sec">Limpiar día</button>
+        <button type="button" id="dClose" class="sec">Cerrar</button>
       </div>
-      <div id="cal"></div>
-    </section>
-    <section class="card">
-      <details>
-        <summary>Configuración y copia de seguridad</summary>
-        <div class="fgrid">
-          <div class="fld"><label>Alias (perfil actual)</label><input type="text" id="cAlias"></div>
-          <div class="fld"><label>Inicio 1 enero (solo A–E)</label><select id="cOff"><option value="0">1: M1</option><option value="1">2: M2</option><option value="2">3: T1</option><option value="3">4: T2</option><option value="4">5: N1</option><option value="5">6: N2</option><option value="6">7: D1</option><option value="7">8: D2</option><option value="8">9: D3</option><option value="9">10: D4</option></select></div>
-          <div class="fld"><label>Ajuste Feb→Mar (Anexo III)</label><select id="cFebJump"><option value="1">Sí (+1 paso, oficial)</option><option value="0">No (6-4 puro)</option></select></div>
-          <div class="fld"><label>Jornada turno A–E (min)</label><input type="number" id="cMin" min="60" max="1440"></div>
-          <div class="fld"><label>Objetivo A–E (horas)</label><input type="number" id="cTH" min="0"></div>
-          <div class="fld"><label>Objetivo A–E (min)</label><input type="number" id="cTM" min="0" max="59"></div>
-          <div class="fld"><label>Cómputo V (A–E)</label><select id="cVacH"><option value="0">No suman horas</option><option value="1">Suman 8h 10m</option></select></div>
-        </div>
-        <div class="bar" style="margin-top:10px;margin-bottom:0">
-          <button type="button" id="cSave">Guardar</button>
-          <button type="button" id="b12V" class="sec">Repartir 12 V (6T-3D-1V)</button>
-          <button type="button" id="b209" class="sec">209 j. (1706h 50m)</button>
-          <button type="button" id="b1712" class="sec">1712h 15m</button>
-          <button type="button" id="bExp" class="sec">Exportar JSON</button>
-          <button type="button" id="bImp" class="sec">Importar JSON</button>
-          <input type="file" id="fImp" accept=".json" style="display:none">
-          <button type="button" id="bRst" class="sec">Restaurar perfil</button>
-        </div>
-      </details>
-    </section>
-    <section class="card">
-      <details>
-        <summary>Guía rápida del VIII Convenio (Atlantic Copper)</summary>
-        <div class="guide">
-          <ul>
-            <li><strong>Jornada:</strong> 1.712,25 h/año. Turnos 6-4 (8h 10m/día): 209 j. + 5h 25m muestras/reconocimiento médico (Art. 25.6).</li>
-            <li><strong>Vacaciones (25):</strong> 12 V (6T-3D-1V) + bloque 4D+6V+4D (= 13 contables). <strong>AJ oficiales:</strong> A:4 | B:5 | C:7 | D:2 | E:2.</li>
-            <li><strong>Bolsa (Art. 38):</strong> 2 d./año (preaviso 7d). <strong>Formación 16h (Art. 17):</strong> 2 d. o 165%. <strong>Extras (Art. 32):</strong> 175% o ×1,5 descanso.</li>
-            <li><strong>Pluses:</strong> cambio empresa s/preaviso 40 € (Art. 47); bocadillo 15,72 €/día efectivo; Navidad (Art. 52) 24/31 dic T/N y 25 dic/1 ene M.</li>
-            <li><strong>Licencias (Anexo VIII):</strong> Matrimonio 15 nat. | Fallec. 3–5 d. | Hospit./reposo 5 lab. | Fuerza mayor 4 d. en horas | Traslado/carné/sedación 1 lab.</li>
-          </ul>
-        </div>
-      </details>
-    </section>
-  </main>
-</div>
-<div id="printArea"></div>
+    </div>
+    <div id="cal"></div>
+  </section>
+  <section class="card">
+    <details>
+      <summary>Configuración y copia de seguridad</summary>
+      <div class="fgrid">
+        <div class="fld"><label>Alias (perfil actual)</label><input type="text" id="cAlias"></div>
+        <div class="fld"><label>Inicio 1 enero (solo A–E)</label><select id="cOff"><option value="0">1: M1</option><option value="1">2: M2</option><option value="2">3: T1</option><option value="3">4: T2</option><option value="4">5: N1</option><option value="5">6: N2</option><option value="6">7: D1</option><option value="7">8: D2</option><option value="8">9: D3</option><option value="9">10: D4</option></select></div>
+        <div class="fld"><label>Ajuste Feb→Mar (Anexo III)</label><select id="cFebJump"><option value="1">Sí (+1 paso, oficial)</option><option value="0">No (6-4 puro)</option></select></div>
+        <div class="fld"><label>Jornada turno A–E (min)</label><input type="number" id="cMin" min="60" max="1440"></div>
+        <div class="fld"><label>Objetivo A–E (horas)</label><input type="number" id="cTH" min="0"></div>
+        <div class="fld"><label>Objetivo A–E (min)</label><input type="number" id="cTM" min="0" max="59"></div>
+        <div class="fld"><label>Cómputo V (A–E)</label><select id="cVacH"><option value="0">No suman horas</option><option value="1">Suman 8h 10m</option></select></div>
+      </div>
+      <div class="bar" style="margin-top:10px;margin-bottom:0">
+        <button type="button" id="cSave">Guardar</button>
+        <button type="button" id="b12V" class="sec">Repartir 12 V (6T-3D-1V)</button>
+        <button type="button" id="b209" class="sec">209 j. (1706h 50m)</button>
+        <button type="button" id="b1712" class="sec">1712h 15m</button>
+        <button type="button" id="bExp" class="sec">Exportar JSON</button>
+        <button type="button" id="bImp" class="sec">Importar JSON</button>
+        <input type="file" id="fImp" accept=".json" style="display:none">
+        <button type="button" id="bRst" class="sec">Restaurar perfil</button>
+      </div>
+    </details>
+  </section>
+  <section class="card">
+    <details>
+      <summary>Guía rápida del VIII Convenio (Atlantic Copper)</summary>
+      <div class="guide">
+        <ul>
+          <li><strong>Jornada:</strong> 1.712,25 h/año. Turnos 6-4 (8h 10m/día): 209 j. + 5h 25m muestras/reconocimiento médico (Art. 25.6).</li>
+          <li><strong>Vacaciones (25):</strong> 12 V (6T-3D-1V) + bloque 4D+6V+4D (= 13 contables). <strong>AJ oficiales:</strong> A:4 | B:5 | C:7 | D:2 | E:2.</li>
+          <li><strong>Bolsa (Art. 38):</strong> 2 d./año (preaviso 7d). <strong>Formación 16h (Art. 17):</strong> 2 d. o 165%. <strong>Extras (Art. 32):</strong> 175% o ×1,5 descanso.</li>
+          <li><strong>Pluses:</strong> cambio empresa s/preaviso 40 € (Art. 47); bocadillo 15,72 €/día efectivo; Navidad (Art. 52) 24/31 dic T/N y 25 dic/1 ene M.</li>
+          <li><strong>Licencias (Anexo VIII):</strong> Matrimonio 15 nat. | Fallec. 3–5 d. | Hospit./reposo 5 lab. | Fuerza mayor 4 d. en horas | Traslado/carné/sedación 1 lab.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+</main>
 <script>
 const YEAR=2027,CYCLE=["M","M","T","T","N","N","D","D","D","D"],WORK=new Set(["M","T","N","O","I"]),
 MODES=["A","B","C","D","E","ORD","COM"],MSHORT=["E","F","M","A","M","J","J","A","S","O","N","D"],
 MONTHS=["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"],
 KEY="cuadrante-2027-ac-v10",
-HOLS=["2027-01-01","2027-01-06","2027-03-01","2027-03-25","2027-03-26","2027-05-01","2027-08-03","2027-08-16","2027-09-08","2027-10-12","2027-11-01","2027-12-04","2027-12-06","2027-12-08","2027-12-25"];
+HOLS=["2027-01-01","2027-01-06","2027-03-01","2027-03-25","2027-03-26","2027-05-01","2027-08-03","2027-08-16","2027-09-08","2027-10-12","2027-11-01","2027-12-04","2027-12-06","2027-12-08","2027-12-25"],
+COLORS={M:"#dbeafe",O:"#dbeafe",T:"#fef3c7",I:"#fef3c7",N:"#e0e7ff",D:"#f1f5f9",F:"#fee2e2",V:"#dcfce7",AJ:"#fce7f3",L:"#fae8ff",BD:"#cffafe",DF:"#e0f2fe"};
 const $=id=>document.getElementById(id),did=(y,m,d)=>`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`,
 addD=(m,d,k)=>{const t=new Date(Date.UTC(YEAR,m,d+k));return{y:t.getUTCFullYear(),m:t.getUTCMonth(),d:t.getUTCDate()}},
 doy=(m,d)=>Math.round((Date.UTC(YEAR,m,d)-Date.UTC(YEAR,0,1))/86400000),
@@ -313,89 +287,7 @@ function renderSummary(){
   MSHORT.forEach((ms,i)=>{const p=document.createElement("div");p.className=`pill ${s.vMon[i]>0?"done":""}`;p.textContent=`${ms}:${s.vMon[i]}`;pl.appendChild(p)});
   vb.append(inf,pl);
 }
-function mGrid(m,inter=true){
+function mGrid(m){
   const l=cur(),days=new Date(YEAR,m+1,0).getDate(),g=document.createElement("div");g.className="grid";
   ["L","M","X","J","V","S","D"].forEach(w=>{const e=document.createElement("div");e.className="wk";e.textContent=w;g.appendChild(e)});
-  const off=(new Date(YEAR,m,1).getDay()+6)%7;for(let i=0;i<off;i++)g.appendChild(document.createElement("span"));
-  for(let d=1;d<=days;d++){
-    const id=did(YEAR,m,d),b=baseOf(state.active,m,d,l.startOffset,state.hols),sh=shiftOf(state.active,id,m,d),hol=state.hols.includes(id),ex=getEx((l.extras||{})[id]),rw=(b==="D"||b==="F")&&WORK.has(sh),p4=!!(l.plus40||{})[id];
-    const c=document.createElement(inter?"button":"div");if(inter)c.type="button";c.className=`day s-${sh}${hol?" hol":""}`;
-    const n=document.createElement("span");n.textContent=d;const cd=document.createElement("span");cd.className="cd";cd.textContent=sh;c.append(n,cd);
-    if(rw||ex.mins>0||p4){const tg=document.createElement("span");tg.className="tag";tg.textContent=[rw?"+Desc":"",ex.mins>0?fEx(ex.mins)+(ex.mode==="rest"?"d":""):"",p4?"40€":""].filter(Boolean).join(" ");c.appendChild(tg)}
-    if(l.notes[id]){const dt=document.createElement("span");dt.className="dot";c.appendChild(dt)}
-    if(inter)c.onclick=()=>onDay(id,m,d);
-    g.appendChild(c);
-  }
-  return g;
-}
-function openDet(id,m,d){
-  const l=cur(),b=baseOf(state.active,m,d,l.startOffset,state.hols);ed={id,m,d};
-  $("dTitle").textContent=`${d} de ${MONTHS[m]} ${YEAR} (${state.active})`;$("dBase").textContent=`Turno base: ${b}`;
-  $("dShift").value=l.overrides[id]||"BASE";const ex=getEx(l.extras[id]);
-  $("dExH").value=Math.floor(ex.mins/60);$("dExM").value=ex.mins%60;$("dExMode").value=ex.mode;
-  $("dPlus40").value=l.plus40[id]?"1":"0";$("dNote").value=l.notes[id]||"";updWarn();$("dpanel").style.display="block";
-}
-function updWarn(){if(!ed)return;const b=baseOf(state.active,ed.m,ed.d,cur().startOffset,state.hols),ch=$("dShift").value,a=ch==="BASE"?b:ch;$("rWarn").style.display=((b==="D"||b==="F")&&WORK.has(a))?"inline-block":"none"}
-$("dShift").onchange=updWarn;
-function onDay(id,m,d){
-  const l=cur(),b=baseOf(state.active,m,d,l.startOffset,state.hols),c=shiftOf(state.active,id,m,d);
-  if(tool==="DETAIL"){openDet(id,m,d);return}
-  if(tool==="HOL")state.hols=state.hols.includes(id)?state.hols.filter(x=>x!==id):[...state.hols,id];
-  else if(tool==="VBLOCK"){if(!isSh(state.active))return alert("Solo para A–E.");const p=cyclePos(m,d,l.startOffset);if(p>5)return alert("Toca un día de trabajo (M, T o N).");for(let k=0;k<6;k++){const t=addD(m,d,k-p);if(t.y===YEAR)l.overrides[did(YEAR,t.m,t.d)]="V"}}
-  else if(tool==="AJ"||tool==="BD"||tool==="DF"){if(c===tool)delete l.overrides[id];else if(!WORK.has(b))return alert(`Solo sobre un día de trabajo.`);else l.overrides[id]=tool}
-  else if(tool==="BASE"){delete l.overrides[id];delete l.extras[id];delete l.notes[id];delete l.plus40[id]}
-  else{if(tool===b)delete l.overrides[id];else l.overrides[id]=tool}
-  save();renderAll();
-}
-function renderCal(){
-  const c=$("cal");c.replaceChildren();$("mSel").style.display=vmode==="month"?"block":"none";
-  if(vmode==="month")c.appendChild(mGrid(Number($("mSel").value),true));
-  else{const w=document.createElement("div");w.className="ygrid";for(let m=0;m<12;m++){const bx=document.createElement("div");bx.className="mini";const h=document.createElement("h3");h.textContent=MONTHS[m];bx.append(h,mGrid(m,true));w.appendChild(bx)}c.appendChild(w)}
-}
-function exportPDF(mode){
-  const l=cur(),s=stats(state.active),tD=(s.tgt/s.ajUnit).toFixed(2).replace(/\.00$/,""),pa=$("printArea"),ps=$("printPageStyle"),mI=Number($("mSel").value);
-  pa.replaceChildren();
-  const hd=document.createElement("div");hd.className="ph";
-  const h1=document.createElement("h1");h1.textContent=mode==="year"?`MI CUADRANTE ${YEAR}`:`MI CUADRANTE ${YEAR} — ${MONTHS[mI]}`;
-  const pm=document.createElement("div");pm.className="pm";pm.textContent=`Perfil: ${state.active} | Alias: ${l.alias} | Teóricas: ${s.teo} | Real: ${s.real} j. (${fHM(s.hTurnos)}) | Obj.: ${tD} j. (${fHM(s.tgt)}) | Dif.: ${fHM(s.diff)} | V: ${s.vC}/25 | AJ: ${s.aj}/${s.ajTot} | BD: ${s.bd}/2 | DF: ${s.df}/2 | Extras 175%: ${fHM(s.exPay)} | Desc. extras: ${fHM(s.exRest)}`;
-  hd.append(h1,pm);pa.appendChild(hd);
-  if(mode==="year"){ps.textContent="@page{size:A4 landscape;margin:7mm}";const g=document.createElement("div");g.className="pygrid";for(let m=0;m<12;m++){const b=document.createElement("div");b.className="pmini";const h=document.createElement("h3");h.textContent=MONTHS[m];b.append(h,mGrid(m,false));g.appendChild(b)}pa.appendChild(g)}
-  else{
-    ps.textContent="@page{size:A4 portrait;margin:12mm}";const w=document.createElement("div");w.className="pmonth";w.appendChild(mGrid(mI,false));pa.appendChild(w);
-    const rows=[],days=new Date(YEAR,mI+1,0).getDate();
-    for(let d=1;d<=days;d++){
-      const id=did(YEAR,mI,d),b=baseOf(state.active,mI,d,l.startOffset,state.hols),a=shiftOf(state.active,id,mI,d),ex=getEx(l.extras[id]),nt=l.notes[id]||"",hol=state.hols.includes(id),p4=!!l.plus40[id];
-      if(a!==b||ex.mins>0||nt||hol||p4){const fl=[];if(hol)fl.push("Festivo");if((b==="D"||b==="F")&&WORK.has(a))fl.push("Venido en descanso");else if(a!==b)fl.push("Cambio/Incidencia");if(p4)fl.push("Plus 40€");if(nt)fl.push(nt);rows.push([`${String(d).padStart(2,"0")}/${String(mI+1).padStart(2,"0")}`,b,a,ex.mins>0?`${fHM(ex.mins)} (${ex.mode==="rest"?"desc.×1,5":"175%"})`:"-",fl.join(" · ")])}
-    }
-    const ev=document.createElement("div");ev.className="pev";const eh=document.createElement("h3");eh.textContent=`Incidencias, extras y notas — ${MONTHS[mI]}`;ev.appendChild(eh);
-    if(!rows.length){const p=document.createElement("p");p.textContent="Sin incidencias en este mes.";ev.appendChild(p)}
-    else{const tbl=document.createElement("table");tbl.innerHTML="<thead><tr><th>Día</th><th>Base</th><th>Real</th><th>Extras</th><th>Detalle</th></tr></thead>";const tb=document.createElement("tbody");rows.forEach(r=>{const tr=document.createElement("tr");r.forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)});tbl.appendChild(tb);ev.appendChild(tbl)}
-    pa.appendChild(ev);
-  }
-  const ft=document.createElement("div");ft.className="pf";ft.textContent="M mañana | T tarde | N noche | O ordinaria | I intensiva | D descanso | F festivo L-V | V vacaciones | AJ ajuste | BD bolsa | DF form.16h | L licencia | borde rojo festivo oficial.";
-  pa.appendChild(ft);setTimeout(()=>window.print(),60);
-}
-function syncCfg(){const l=cur();$("cAlias").value=l.alias;$("cOff").value=l.startOffset;$("cFebJump").value=String(state.g.febJump);$("cMin").value=state.g.shiftMins;$("cTH").value=Math.floor(state.g.targetMins/60);$("cTM").value=state.g.targetMins%60;$("cVacH").value=String(state.g.vacH)}
-function renderAll(){renderLetters();renderSummary();renderCal()}
-
-$("pMon").onclick=()=>exportPDF("month");$("pYear").onclick=()=>exportPDF("year");
-$("dSave").onclick=()=>{if(!ed)return;const l=cur(),{id,m,d}=ed,b=baseOf(state.active,m,d,l.startOffset,state.hols),ch=$("dShift").value;if(ch==="BASE"||ch===b)delete l.overrides[id];else l.overrides[id]=ch;const ex=(Math.max(0,Number($("dExH").value)||0)*60)+Math.max(0,Math.min(59,Number($("dExM").value)||0));if(ex>0)l.extras[id]={mins:ex,mode:$("dExMode").value};else delete l.extras[id];if($("dPlus40").value==="1")l.plus40[id]=true;else delete l.plus40[id];const nt=$("dNote").value.trim();if(nt)l.notes[id]=nt;else delete l.notes[id];save();$("dpanel").style.display="none";renderAll()};
-$("dClear").onclick=()=>{if(!ed)return;const l=cur();delete l.overrides[ed.id];delete l.extras[ed.id];delete l.notes[ed.id];delete l.plus40[ed.id];save();$("dpanel").style.display="none";renderAll()};
-$("dClose").onclick=()=>{$("dpanel").style.display="none"};
-$("vMon").onclick=()=>{vmode="month";$("vMon").className="acttab";$("vYear").className="sec";renderCal()};
-$("vYear").onclick=()=>{vmode="year";$("vYear").className="acttab";$("vMon").className="sec";renderCal()};
-$("mSel").onchange=renderCal;
-$("cSave").onclick=()=>{const l=cur();l.alias=$("cAlias").value.trim()||state.active;l.startOffset=Number($("cOff").value)||0;state.g.febJump=Number($("cFebJump").value);state.g.shiftMins=Number($("cMin").value)||490;state.g.targetMins=(Number($("cTH").value)||0)*60+(Number($("cTM").value)||0);state.g.vacH=Number($("cVacH").value)||0;save();renderAll()};
-$("b12V").onclick=()=>{put12V(cur(),state.active,state.hols);save();renderAll()};
-$("b209").onclick=()=>{state.g.targetMins=209*(Number($("cMin").value)||490);syncCfg();save();renderAll()};
-$("b1712").onclick=()=>{state.g.targetMins=1712*60+15;syncCfg();save();renderAll()};
-$("bRst").onclick=()=>{if(confirm(`¿Restaurar ${state.active}?`)){const l=cur();l.overrides={};l.extras={};l.notes={};l.plus40={};save();renderAll()}};
-$("bExp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download=`cuadrante-${YEAR}.json`;a.click()};
-$("bImp").onclick=()=>$("fImp").click();
-$("fImp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(p&&p.letters){state=p;save();syncCfg();renderAll()}}catch{alert("JSON no válido")}};r.readAsText(f)};
-
-syncCfg();renderBrushes();renderAll();
-if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
-</script>
-</body>
-</html>
+  const off=(new Date(YEAR,m,1).getDay()+6)%7;for(let i=0;i<off;i++)g.appendChild(document.
