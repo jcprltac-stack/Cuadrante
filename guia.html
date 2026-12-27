@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173d56">
+<title>Manual · Mi Cuadrante 2027</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#f1f5f9;color:#183449;line-height:1.45}
+header{background:#173d56;color:#fff;padding:16px;text-align:center}
+header h1{margin:0;font-size:1.25rem}
+main{max-width:800px;margin:auto;padding:14px}
+.card{background:#fff;padding:15px;border-radius:12px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{margin:0 0 8px;color:#173d56;font-size:1.05rem}
+ul,ol{margin:4px 0 6px 18px;padding:0}
+li{margin-bottom:4px;font-size:14px}
+.btn{display:block;width:100%;padding:13px;border:none;border-radius:10px;background:#0f766e;color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:12px}
+.url{background:#e2e8f0;padding:6px 10px;border-radius:6px;font-family:monospace;font-size:13px;word-break:break-all}
+</style>
+</head>
+<body>
+<header>
+  <h1>MANUAL DE USO E INSTALACIÓN</h1>
+  <div>Mi Cuadrante 2027 · VIII Convenio Atlantic Copper</div>
+</header>
+<main>
+  <button class="btn" id="dlPdf">Descargar Manual en PDF (A4)</button>
+
+  <section class="card">
+    <h2>1. Enlace oficial de la aplicación</h2>
+    <div class="url">https://jcprltac-stack.github.io/Cuadrante/</div>
+    <p style="font-size:13px;margin:8px 0 0">Cada persona guarda sus propios cambios en su teléfono sin mezclarse con los demás. Funciona sin cobertura una vez instalada.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. Instalación en Android (Chrome)</h2>
+    <ol>
+      <li>Abre el enlace de arriba en <strong>Google Chrome</strong>.</li>
+      <li>Toca los <strong>3 puntos (⋮)</strong> arriba a la derecha.</li>
+      <li>Pulsa <strong>"Instalar aplicación"</strong> o <strong>"Añadir a pantalla de inicio"</strong>.</li>
+      <li>Confirma <strong>Instalar</strong>. Ya aparecerá el icono <em>CUADR. 2027</em> en tu móvil.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>3. Instalación en iPhone / iOS (Safari)</h2>
+    <ol>
+      <li>Abre el enlace de arriba en <strong>Safari</strong> (importante: no desde WhatsApp directo ni Chrome).</li>
+      <li>Toca el botón <strong>Compartir</strong> abajo (cuadrado con flecha hacia arriba).</li>
+      <li>Baja y pulsa <strong>"Añadir a pantalla de inicio"</strong> → <strong>Añadir</strong>.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>4. Cómo usar la aplicación</h2>
+    <ul>
+      <li><strong>Elegir perfil:</strong> arriba selecciona tu letra (<strong>A, B, C, D, E</strong>) o <strong>Ord. 8h / Comedor</strong>. Cada perfil muestra sus jornadas teóricas y sus <strong>AJ</strong> automáticos (A:4, B:5, C:7, D:2, E:2).</li>
+      <li><strong>Vacaciones (25 días):</strong> en A–E ya vienen colocadas las <strong>12 V</strong> mensuales en descanso (<em>6T-3D-1V</em>). Para elegir tus otras 13 contables, toca <strong>Bloque 6V</strong> y pulsa cualquier día de trabajo de la serie elegida (marca 6V entre 4D+4D).</li>
+      <li><strong>Ajustes (AJ):</strong> selecciona <strong>AJ · Ajuste</strong> y toca tus días de trabajo; se descuentan directamente de la jornada real y del cupo de AJ.</li>
+      <li><strong>Cambios, venir en descanso y extras:</strong> con <strong>Cambio / Extra</strong> toca cualquier día para cambiar turno, venir en descanso (<em>+Desc</em> suma +1 jornada), añadir horas extras (<strong>175%</strong> o descanso <strong>×1,5</strong>), marcar <strong>Plus 40 €</strong> (Art. 47) o escribir notas.</li>
+      <li><strong>Bolsa (BD) y Formación (DF):</strong> controla hasta 2 días de Bolsa (Art. 38) y 2 días por formación 16h (Art. 17).</li>
+      <li><strong>Exportar PDF (A4):</strong> usa <strong>PDF Mes (A4)</strong> (incluye tabla de cambios, extras y notas) o <strong>PDF Año (A4)</strong> para guardar o enviar por WhatsApp.</li>
+      <li><strong>Copia de seguridad:</strong> en <em>Configuración → Exportar JSON</em> puedes guardar una copia por si cambias de móvil.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+const LINES = [
+  {t:"title", s:"MANUAL DE INSTALACIÓN Y USO · MI CUADRANTE 2027"},
+  {t:"sub", s:"VIII Convenio Colectivo Atlantic Copper | https://jcprltac-stack.github.io/Cuadrante/"},
+  {t:"h", s:"1. INSTALACIÓN EN ANDROID (GOOGLE CHROME)"},
+  {t:"p", s:"1) Abre https://jcprltac-stack.github.io/Cuadrante/ en Google Chrome."},
+  {t:"p", s:"2) Toca el menú de 3 puntos (arriba a la derecha) y pulsa 'Instalar aplicación' o 'Añadir a pantalla de inicio'."},
+  {t:"p", s:"3) Confirma 'Instalar'. Tendrás el icono CUADR. 2027 en tu móvil y funcionará sin conexión."},
+  {t:"h", s:"2. INSTALACIÓN EN IPHONE / iOS (SAFARI)"},
+  {t:"p", s:"1) Abre https://jcprltac-stack.github.io/Cuadrante/ en Safari (no dentro del navegador de WhatsApp)."},
+  {t:"p", s:"2) Toca el botón Compartir abajo (cuadrado con flecha arriba) y elige 'Añadir a pantalla de inicio'."},
+  {t:"p", s:"3) Pulsa 'Añadir'. Se abrirá como app independiente y funcionará offline."},
+  {t:"h", s:"3. PERFILES Y CÁLCULO DE JORNADA"},
+  {t:"p", s:"• Arriba puedes elegir entre las 5 letras de turno (A, B, C, D, E), Ordinaria 8h (Ord. 8h) o Comedor."},
+  {t:"p", s:"• Turnos 6-4 (A–E): jornada diaria de 8 h 10 min; objetivo 209 jornadas (1706 h 50 min), dejando el resto hasta 1.712,25 h para reconocimientos médicos fuera de cuadrante (Art. 25.6)."},
+  {t:"p", s:"• Días de ajuste (AJ) automáticos según rotación oficial: A: 4 | B: 5 | C: 7 | D: 2 | E: 2."},
+  {t:"p", s:"• Calendario 2027 precargado con los 15 festivos oficiales (borde rojo) y periodos intensivos en Comedor."},
+  {t:"h", s:"4. VACACIONES (25 DÍAS) Y AJUSTES (AJ)"},
+  {t:"p", s:"• 12 V mensuales (6T-3D-1V): vienen repartidas en días de descanso (D4) sin restar trabajo. Puedes moverlas con 'V · Vacaciones' y 'Restaurar'."},
+  {t:"p", s:"• Bloque 6V (13 días contables): selecciona 'Bloque 6V' y toca cualquier día de trabajo (M, T o N) de la serie elegida; marcará los 6 días de trabajo entre 4D delante y 4D detrás."},
+  {t:"p", s:"• AJ · Ajuste: toca días de trabajo para asignar tus AJ. Se descuentan directamente de la Jornada Real y del cupo disponible."},
+  {t:"h", s:"5. CAMBIOS DE TURNO, VENIR EN DESCANSO, EXTRAS Y PERMISOS"},
+  {t:"p", s:"• Cambio / Extra: toca cualquier día para abrir su ficha y registrar:"},
+  {t:"p", s:"   - Cambio de turno o venir en descanso (si era D/F y trabajas, marca '+Desc' y suma +1 jornada real)."},
+  {t:"p", s:"   - Horas extras (Art. 32/46): elige si van a cobrar (175%) o a descansar (x1,5 h generadas en tu saldo)."},
+  {t:"p", s:"   - Plus cambio empresa sin preaviso (+40 EUR, Art. 47) y anotaciones libres."},
+  {t:"p", s:"• Bolsa de días (BD, Art. 38): control de hasta 2 días/año. Formación 16h (DF, Art. 17): hasta 2 días."},
+  {t:"p", s:"• Licencias (L): consulta el resumen rápido de licencias (Anexo VIII) en el desplegable inferior de la app."},
+  {t:"h", s:"6. EXPORTAR EN PDF Y COPIA DE SEGURIDAD"},
+  {t:"p", s:"• PDF Mes (A4): genera un PDF vertical con el mes y la tabla de cambios, descansos trabajados, extras y notas."},
+  {t:"p", s:"• PDF Año (A4): genera una hoja apaisada A4 con los 12 meses y el resumen anual completo."},
+  {t:"p", s:"• Copia de seguridad: en Configuración -> Exportar JSON guardas tus datos por si cambias de teléfono."}
+];
+
+function wrap(ctx, text, x, y, maxW, lh) {
+  const words = text.split(" ");
+  let line = "";
+  for (let i = 0; i < words.length; i++) {
+    const test = line ? line + " " + words[i] : words[i];
+    if (ctx.measureText(test).width > maxW && line) {
+      ctx.fillText(line, x, y);
+      line = words[i];
+      y += lh;
+    } else line = test;
+  }
+  if (line) { ctx.fillText(line, x, y); y += lh; }
+  return y;
+}
+
+function buildPdf(cv) {
+  const pw = 595.28, ph = 841.89;
+  const bin = atob(cv.toDataURL("image/jpeg", 0.92).split(",")[1]);
+  const jpg = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) jpg[i] = bin.charCodeAt(i);
+  const enc = s => new TextEncoder().encode(s);
+  const stm = `q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q\n`;
+  const o1="1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+        o2="2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+        o3=`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`,
+        o4a=`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`,
+        o4b="\nendstream\nendobj\n",
+        o5=`5 0 obj\n<< /Length ${stm.length} >>\nstream\n${stm}endstream\nendobj\n`;
+  const p0=enc("%PDF-1.4\n"),p1=enc(o1),p2=enc(o2),p3=enc(o3),p4a=enc(o4a),p4b=enc(o4b),p5=enc(o5);
+  let off=p0.length; const offs=[off]; off+=p1.length; offs.push(off); off+=p2.length; offs.push(off);
+  off+=p3.length; offs.push(off); off+=p4a.length+jpg.length+p4b.length; offs.push(off); off+=p5.length;
+  const xref="xref\n0 6\n0000000000 65535 f \n"+offs.map(n=>`${String(n).padStart(10,"0")} 00000 n \n`).join("")+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${off}\n%%EOF`;
+  return new Blob([p0,p1,p2,p3,p4a,jpg,p4b,p5,enc(xref)],{type:"application/pdf"});
+}
+
+document.getElementById("dlPdf").onclick = () => {
+  const CW = 1240, CH = 1754;
+  const cv = document.createElement("canvas"); cv.width = CW; cv.height = CH;
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, CW, CH);
+  ctx.fillStyle = "#173d56"; ctx.fillRect(40, 36, CW - 80, 96);
+  let y = 80;
+  LINES.forEach(item => {
+    if (item.t === "title") {
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 28px sans-serif";
+      ctx.fillText(item.s, 60, y); y += 34;
+    } else if (item.t === "sub") {
+      ctx.fillStyle = "#dbeafe"; ctx.font = "18px sans-serif";
+      ctx.fillText(item.s, 60, y); y += 46;
+    } else if (item.t === "h") {
+      y += 12;
+      ctx.fillStyle = "#173d56"; ctx.font = "bold 21px sans-serif";
+      ctx.fillText(item.s, 44, y);
+      ctx.fillRect(44, y + 6, CW - 88, 2);
+      y += 30;
+    } else {
+      ctx.fillStyle = "#183449"; ctx.font = "17px sans-serif";
+      y = wrap(ctx, item.s, 48, y, CW - 96, 23);
+    }
+  });
+  ctx.fillStyle = "#64748b"; ctx.font = "14px sans-serif";
+  ctx.fillText("Documento personal orientativo. No sustituye cuadrante ni registro oficial.", 44, CH - 26);
+
+  const fname = "Manual-Mi-Cuadrante-2027.pdf";
+  const blob = buildPdf(cv), file = new File([blob], fname, { type: "application/pdf" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    navigator.share({ files: [file], title: fname }).catch(() => {});
+  } else {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; a.click();
+  }
+};
+</script>
+</body>
+</html>
