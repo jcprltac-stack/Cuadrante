@@ -207,10 +207,8 @@ const TOOLS=[
   {id:"BD",lbl:"BD · Bolsa (2)",cls:"s-BD",h:"Bolsa de hasta 2 días/año (Art.38)."},
   {id:"DF",lbl:"DF · Form. (2)",cls:"s-DF",h:"Hasta 2 días por formación 16h (Art.17)."},
   {id:"L",lbl:"L · Licencia",cls:"s-L",h:"Licencia retribuida (Anexo VIII)."},
-  {id:"M",lbl:"M · Mañana",cls:"s-M",h:"Poner Mañana."},
-  {id:"T",lbl:"T · Tarde",cls:"s-T",h:"Poner Tarde."},
-  {id:"N",lbl:"N · Noche",cls:"s-N",h:"Poner Noche."},
-  {id:"D",lbl:"D · Descanso",cls:"s-D",h:"Poner Descanso."},
+  {id:"M",lbl:"M · Mañana",cls:"s-M",h:"Poner Mañana."},{id:"T",lbl:"T · Tarde",cls:"s-T",h:"Poner Tarde."},
+  {id:"N",lbl:"N · Noche",cls:"s-N",h:"Poner Noche."},{id:"D",lbl:"D · Descanso",cls:"s-D",h:"Poner Descanso."},
   {id:"HOL",lbl:"Festivo",cls:"s-tool",h:"Poner o quitar borde rojo de festivo."},
   {id:"BASE",lbl:"Restaurar",cls:"s-tool",h:"Devolver día a base y limpiar extras/notas."}
 ];
@@ -290,4 +288,141 @@ function renderSummary(){
 function mGrid(m){
   const l=cur(),days=new Date(YEAR,m+1,0).getDate(),g=document.createElement("div");g.className="grid";
   ["L","M","X","J","V","S","D"].forEach(w=>{const e=document.createElement("div");e.className="wk";e.textContent=w;g.appendChild(e)});
-  const off=(new Date(YEAR,m,1).getDay()+6)%7;for(let i=0;i<off;i++)g.appendChild(document.
+  const off=(new Date(YEAR,m,1).getDay()+6)%7;for(let i=0;i<off;i++)g.appendChild(document.createElement("span"));
+  for(let d=1;d<=days;d++){
+    const id=did(YEAR,m,d),b=baseOf(state.active,m,d,l.startOffset,state.hols),sh=shiftOf(state.active,id,m,d),hol=state.hols.includes(id),ex=getEx((l.extras||{})[id]),rw=(b==="D"||b==="F")&&WORK.has(sh),p4=!!(l.plus40||{})[id];
+    const c=document.createElement("button");c.type="button";c.className=`day s-${sh}${hol?" hol":""}`;
+    const n=document.createElement("span");n.textContent=d;const cd=document.createElement("span");cd.className="cd";cd.textContent=sh;c.append(n,cd);
+    if(rw||ex.mins>0||p4){const tg=document.createElement("span");tg.className="tag";tg.textContent=[rw?"+Desc":"",ex.mins>0?fEx(ex.mins)+(ex.mode==="rest"?"d":""):"",p4?"40€":""].filter(Boolean).join(" ");c.appendChild(tg)}
+    if(l.notes[id]){const dt=document.createElement("span");dt.className="dot";c.appendChild(dt)}
+    c.onclick=()=>onDay(id,m,d);g.appendChild(c);
+  }
+  return g;
+}
+function openDet(id,m,d){
+  const l=cur(),b=baseOf(state.active,m,d,l.startOffset,state.hols);ed={id,m,d};
+  $("dTitle").textContent=`${d} de ${MONTHS[m]} ${YEAR} (${state.active})`;$("dBase").textContent=`Turno base: ${b}`;
+  $("dShift").value=l.overrides[id]||"BASE";const ex=getEx(l.extras[id]);
+  $("dExH").value=Math.floor(ex.mins/60);$("dExM").value=ex.mins%60;$("dExMode").value=ex.mode;
+  $("dPlus40").value=l.plus40[id]?"1":"0";$("dNote").value=l.notes[id]||"";updWarn();$("dpanel").style.display="block";
+}
+function updWarn(){if(!ed)return;const b=baseOf(state.active,ed.m,ed.d,cur().startOffset,state.hols),ch=$("dShift").value,a=ch==="BASE"?b:ch;$("rWarn").style.display=((b==="D"||b==="F")&&WORK.has(a))?"inline-block":"none"}
+$("dShift").onchange=updWarn;
+function onDay(id,m,d){
+  const l=cur(),b=baseOf(state.active,m,d,l.startOffset,state.hols),c=shiftOf(state.active,id,m,d);
+  if(tool==="DETAIL"){openDet(id,m,d);return}
+  if(tool==="HOL")state.hols=state.hols.includes(id)?state.hols.filter(x=>x!==id):[...state.hols,id];
+  else if(tool==="VBLOCK"){if(!isSh(state.active))return alert("Solo para A–E.");const p=cyclePos(m,d,l.startOffset);if(p>5)return alert("Toca un día de trabajo (M, T o N).");for(let k=0;k<6;k++){const t=addD(m,d,k-p);if(t.y===YEAR)l.overrides[did(YEAR,t.m,t.d)]="V"}}
+  else if(tool==="AJ"||tool==="BD"||tool==="DF"){if(c===tool)delete l.overrides[id];else if(!WORK.has(b))return alert("Solo sobre un día de trabajo.");else l.overrides[id]=tool}
+  else if(tool==="BASE"){delete l.overrides[id];delete l.extras[id];delete l.notes[id];delete l.plus40[id]}
+  else{if(tool===b)delete l.overrides[id];else l.overrides[id]=tool}
+  save();renderAll();
+}
+function renderCal(){
+  const c=$("cal");c.replaceChildren();$("mSel").style.display=vmode==="month"?"block":"none";
+  if(vmode==="month")c.appendChild(mGrid(Number($("mSel").value)));
+  else{const w=document.createElement("div");w.className="ygrid";for(let m=0;m<12;m++){const bx=document.createElement("div");bx.className="mini";const h=document.createElement("h3");h.textContent=MONTHS[m];bx.append(h,mGrid(m));w.appendChild(bx)}c.appendChild(w)}
+}
+
+// Generador nativo de PDF A4 (funciona offline dentro de la app de iPhone y Android)
+function drawMonthCanvas(ctx,m,x,y,w,h,big){
+  const l=cur(),days=new Date(YEAR,m+1,0).getDate(),off=(new Date(YEAR,m,1).getDay()+6)%7;
+  ctx.fillStyle="#173d56";ctx.font=`bold ${big?28:18}px sans-serif`;ctx.fillText(MONTHS[m],x,y+ (big?24:16));
+  const top=y+(big?38:24),cw=w/7,wkH=big?26:16,rows=Math.ceil((off+days)/7),ch=(h- (big?38:24)-wkH)/rows;
+  ctx.fillStyle="#64748b";ctx.font=`bold ${big?18:11}px sans-serif`;
+  ["L","M","X","J","V","S","D"].forEach((d,i)=>ctx.fillText(d,x+i*cw+cw/2-5,top+14));
+  for(let d=1;d<=days;d++){
+    const idx=off+d-1,col=idx%7,row=Math.floor(idx/7),cx=x+col*cw+2,cy=top+wkH+row*ch+2,bw=cw-4,bh=ch-4;
+    const id=did(YEAR,m,d),b=baseOf(state.active,m,d,l.startOffset,state.hols),sh=shiftOf(state.active,id,m,d);
+    const hol=state.hols.includes(id),ex=getEx(l.extras[id]),rw=(b==="D"||b==="F")&&WORK.has(sh),p4=!!l.plus40[id];
+    ctx.fillStyle=COLORS[sh]||"#e2e8f0";ctx.fillRect(cx,cy,bw,bh);
+    ctx.strokeStyle=hol?"#dc2626":"#cbd5e1";ctx.lineWidth=hol?(big?3:2):1;ctx.strokeRect(cx,cy,bw,bh);
+    ctx.fillStyle="#183449";ctx.font=`bold ${big?20:11}px sans-serif`;ctx.fillText(String(d),cx+5,cy+(big?22:12));
+    ctx.font=`bold ${big?24:12}px sans-serif`;ctx.fillText(sh,cx+bw/2-(sh.length>1?(big?14:8):(big?7:4)),cy+bh/2+(big?10:6));
+    if(rw||ex.mins>0||p4){
+      const tg=[rw?"+D":"",ex.mins>0?fEx(ex.mins):"",p4?"40€":""].filter(Boolean).join(" ");
+      ctx.fillStyle="#854d0e";ctx.font=`bold ${big?13:8}px sans-serif`;ctx.fillText(tg,cx+5,cy+bh-(big?7:3));
+    }
+    if(l.notes[id]){ctx.fillStyle="#0f172a";ctx.beginPath();ctx.arc(cx+bw-7,cy+8,big?4:2.5,0,7);ctx.fill()}
+  }
+}
+function buildPdfBlob(canvas,pw,ph){
+  const bin=atob(canvas.toDataURL("image/jpeg",0.92).split(",")[1]),jpg=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);
+  const enc=s=>new TextEncoder().encode(s),stm=`q ${pw.toFixed(2)} 0 0 ${ph.toFixed(2)} 0 0 cm /Im0 Do Q\n`;
+  const o1="1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+  o2="2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+  o3=`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw.toFixed(2)} ${ph.toFixed(2)}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`,
+  o4a=`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`,
+  o4b="\nendstream\nendobj\n",
+  o5=`5 0 obj\n<< /Length ${stm.length} >>\nstream\n${stm}endstream\nendobj\n`;
+  const p0=enc("%PDF-1.4\n"),p1=enc(o1),p2=enc(o2),p3=enc(o3),p4a=enc(o4a),p4b=enc(o4b),p5=enc(o5);
+  let off=p0.length;const offs=[off];off+=p1.length;offs.push(off);off+=p2.length;offs.push(off);off+=p3.length;offs.push(off);off+=p4a.length+jpg.length+p4b.length;offs.push(off);off+=p5.length;
+  const xref="xref\n0 6\n0000000000 65535 f \n"+offs.map(n=>`${String(n).padStart(10,"0")} 00000 n \n`).join("")+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${off}\n%%EOF`;
+  return new Blob([p0,p1,p2,p3,p4a,jpg,p4b,p5,enc(xref)],{type:"application/pdf"});
+}
+function exportPDF(mode){
+  const l=cur(),s=stats(state.active),tD=(s.tgt/s.ajUnit).toFixed(2).replace(/\.00$/,""),mI=Number($("mSel").value);
+  const CW=mode==="year"?1754:1240,CH=mode==="year"?1240:1754,PW=mode==="year"?841.89:595.28,PH=mode==="year"?595.28:841.89;
+  const cv=document.createElement("canvas");cv.width=CW;cv.height=CH;const ctx=cv.getContext("2d");
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,CW,CH);
+  ctx.fillStyle="#173d56";ctx.fillRect(36,28,CW-72,72);
+  ctx.fillStyle="#ffffff";ctx.font="bold 28px sans-serif";
+  ctx.fillText(mode==="year"?`MI CUADRANTE ${YEAR} · VIII CONVENIO`:`MI CUADRANTE ${YEAR} — ${MONTHS[mI]}`,54,60);
+  ctx.font="17px sans-serif";
+  ctx.fillText(`Perfil: ${state.active} | Alias: ${l.alias} | Teóricas: ${s.teo} | Real: ${s.real} j. (${fHM(s.hTurnos)}) | Obj.: ${tD} j. | Dif.: ${fHM(s.diff)} | V: ${s.vC}/25 | AJ: ${s.aj}/${s.ajTot} | Extras: ${fHM(s.exPay)}`,54,88);
+
+  if(mode==="year"){
+    const gw=(CW-72-45)/4,gh=(CH-150-36)/3;
+    for(let m=0;m<12;m++)drawMonthCanvas(ctx,m,36+(m%4)*(gw+15),116+Math.floor(m/4)*(gh+18),gw,gh,false);
+  }else{
+    drawMonthCanvas(ctx,mI,40,120,CW-80,760,true);
+    let y=910;ctx.fillStyle="#173d56";ctx.font="bold 22px sans-serif";ctx.fillText(`Incidencias, extras y notas — ${MONTHS[mI]}`,40,y);y+=30;
+    ctx.font="17px sans-serif";ctx.fillStyle="#183449";
+    const days=new Date(YEAR,mI+1,0).getDate();let any=false;
+    for(let d=1;d<=days;d++){
+      const id=did(YEAR,mI,d),b=baseOf(state.active,mI,d,l.startOffset,state.hols),a=shiftOf(state.active,id,mI,d),ex=getEx(l.extras[id]),nt=l.notes[id]||"",hol=state.hols.includes(id),p4=!!l.plus40[id];
+      if(a!==b||ex.mins>0||nt||hol||p4){
+        any=true;const fl=[];if(hol)fl.push("Festivo");if((b==="D"||b==="F")&&WORK.has(a))fl.push("Venido en descanso");else if(a!==b)fl.push("Cambio");if(p4)fl.push("Plus 40€");if(nt)fl.push(nt);
+        const exT=ex.mins>0?` | Extras: ${fHM(ex.mins)} (${ex.mode==="rest"?"desc.×1,5":"175%"})`:"";
+        if(y<CH-60){ctx.fillText(`• ${String(d).padStart(2,"0")}/${String(mI+1).padStart(2,"0")}: ${b} → ${a}${exT}${fl.length?" | "+fl.join(" · "):""}`,48,y);y+=26}
+      }
+    }
+    if(!any)ctx.fillText("Sin incidencias ni notas en este mes.",48,y);
+  }
+  ctx.fillStyle="#475569";ctx.font="14px sans-serif";
+  ctx.fillText("M mañana | T tarde | N noche | O ordinaria | I intensiva | D descanso | F festivo | V vacaciones | AJ ajuste | BD bolsa | DF form.16h | L licencia | borde rojo festivo.",36,CH-20);
+
+  const fname=mode==="year"?`Cuadrante-${state.active}-${YEAR}.pdf`:`Cuadrante-${state.active}-${MONTHS[mI]}-${YEAR}.pdf`;
+  const blob=buildPdfBlob(cv,PW,PH),file=new File([blob],fname,{type:"application/pdf"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:fname}).catch(()=>{});
+  }else{
+    const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=fname;a.click();
+  }
+}
+
+function syncCfg(){const l=cur();$("cAlias").value=l.alias;$("cOff").value=l.startOffset;$("cFebJump").value=String(state.g.febJump);$("cMin").value=state.g.shiftMins;$("cTH").value=Math.floor(state.g.targetMins/60);$("cTM").value=state.g.targetMins%60;$("cVacH").value=String(state.g.vacH)}
+function renderAll(){renderLetters();renderSummary();renderCal()}
+
+$("pMon").onclick=()=>exportPDF("month");$("pYear").onclick=()=>exportPDF("year");
+$("dSave").onclick=()=>{if(!ed)return;const l=cur(),{id,m,d}=ed,b=baseOf(state.active,m,d,l.startOffset,state.hols),ch=$("dShift").value;if(ch==="BASE"||ch===b)delete l.overrides[id];else l.overrides[id]=ch;const ex=(Math.max(0,Number($("dExH").value)||0)*60)+Math.max(0,Math.min(59,Number($("dExM").value)||0));if(ex>0)l.extras[id]={mins:ex,mode:$("dExMode").value};else delete l.extras[id];if($("dPlus40").value==="1")l.plus40[id]=true;else delete l.plus40[id];const nt=$("dNote").value.trim();if(nt)l.notes[id]=nt;else delete l.notes[id];save();$("dpanel").style.display="none";renderAll()};
+$("dClear").onclick=()=>{if(!ed)return;const l=cur();delete l.overrides[ed.id];delete l.extras[ed.id];delete l.notes[ed.id];delete l.plus40[ed.id];save();$("dpanel").style.display="none";renderAll()};
+$("dClose").onclick=()=>{$("dpanel").style.display="none"};
+$("vMon").onclick=()=>{vmode="month";$("vMon").className="acttab";$("vYear").className="sec";renderCal()};
+$("vYear").onclick=()=>{vmode="year";$("vYear").className="acttab";$("vMon").className="sec";renderCal()};
+$("mSel").onchange=renderCal;
+$("cSave").onclick=()=>{const l=cur();l.alias=$("cAlias").value.trim()||state.active;l.startOffset=Number($("cOff").value)||0;state.g.febJump=Number($("cFebJump").value);state.g.shiftMins=Number($("cMin").value)||490;state.g.targetMins=(Number($("cTH").value)||0)*60+(Number($("cTM").value)||0);state.g.vacH=Number($("cVacH").value)||0;save();renderAll()};
+$("b12V").onclick=()=>{put12V(cur(),state.active,state.hols);save();renderAll()};
+$("b209").onclick=()=>{state.g.targetMins=209*(Number($("cMin").value)||490);syncCfg();save();renderAll()};
+$("b1712").onclick=()=>{state.g.targetMins=1712*60+15;syncCfg();save();renderAll()};
+$("bRst").onclick=()=>{if(confirm(`¿Restaurar ${state.active}?`)){const l=cur();l.overrides={};l.extras={};l.notes={};l.plus40={};save();renderAll()}};
+$("bExp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download=`cuadrante-${YEAR}.json`;a.click()};
+$("bImp").onclick=()=>$("fImp").click();
+$("fImp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(p&&p.letters){state=p;save();syncCfg();renderAll()}}catch{alert("JSON no válido")}};r.readAsText(f)};
+
+syncCfg();renderBrushes();renderAll();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body>
+</html>
