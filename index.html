@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173d56">
-<title>Mi Cuadrante · Convenio AC</title>
+<title>Cuadrantes en Atlantic Copper</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -76,7 +76,7 @@ details summary{cursor:pointer;font-weight:700;padding:4px 0}
 <body>
 <header>
   <div>
-    <h1 id="hdrTit">MI CUADRANTE 2027 · VIII CONVENIO</h1>
+    <h1 id="hdrTit">Cuadrantes en Atlantic Copper</h1>
     <div class="sub" id="hdrSub"></div>
   </div>
   <select id="ySel" class="ysel" aria-label="Año"></select>
@@ -219,11 +219,8 @@ isSh=lt=>!["ORD","COM"].includes(lt);
 
 function defHolsFor(yr){
   if(yr===2027)return{...HOLS_2027};
-  const f=[["01-01","Año Nuevo"],["01-06","Reyes"],["02-28","Día Andalucía"],["05-01","Trabajo"],["08-03","Colombinas"],["08-15","Asunción"],["09-08","Cinta"],["10-12","Fiesta Nacional"],["11-01","Todos los Santos"],["12-04","Santa Bárbara"],["12-06","Constitución"],["12-08","Inmaculada"],["25-12","Navidad"]];
-  const out={};f.forEach(([mmdd,n])=>{const p=mmdd.split("-");out[`${yr}-${p[0].length===2?p[0]:p[1]}-${p[0].length===2?p[1]:p[0]}`]=n});
-  // corregir 25-12 -> 12-25
-  delete out[`${yr}-25-12`];out[`${yr}-12-25`]="Navidad";
-  return out;
+  const f=[["01-01","Año Nuevo"],["01-06","Reyes"],["02-28","Día Andalucía"],["05-01","Trabajo"],["08-03","Colombinas"],["08-15","Asunción"],["09-08","Cinta"],["10-12","Fiesta Nacional"],["11-01","Todos los Santos"],["12-04","Santa Bárbara"],["12-06","Constitución"],["12-08","Inmaculada"],["12-25","Navidad"]];
+  const out={};f.forEach(([mmdd,n])=>{out[`${yr}-${mmdd}`]=n});return out;
 }
 function yearSteps(y){return isLeap(y)?366:(365+(Number(state.g.febJump)!==0?1:0))}
 function startOffForYear(base2027,yr){
@@ -377,8 +374,8 @@ function renderBrushes(){
 }
 function renderSummary(){
   const l=cur(),s=stats(state.active),tD=(s.tgt/s.ajUnit).toFixed(2).replace(/\.00$/,"");
-  $("hdrTit").textContent=`MI CUADRANTE ${state.year} · VIII CONVENIO`;
-  $("hdrSub").textContent=`Perfil: ${state.active} · Alias: ${l.alias} · Jornada: ${s.shM?fHM(state.g.shiftMins):(state.active==="ORD"?"8 h":"8,75 h / 6,5 h")}`;
+  $("hdrTit").textContent="Cuadrantes en Atlantic Copper";
+  $("hdrSub").textContent=`Año ${state.year} · Perfil: ${state.active} · Alias: ${l.alias} · Jornada: ${s.shM?fHM(state.g.shiftMins):(state.active==="ORD"?"8 h":"8,75 h / 6,5 h")}`;
   $("ySel").value=String(state.year);
   const g=$("sgrid");g.replaceChildren();
   [["Teóricas",`${s.teo} j.`,""],["Real cuadrante",`${s.real} j. (${fHM(s.hTurnos)})`,""],["Objetivo anual",`${tD} j. (${fHM(s.tgt)})`,""],[s.res6V>0?"Dif. (desc. 6V)":"Diferencia Real",fHM(s.diff),s.diff>=0?"pos":"neg"],["AJ / Comp.",`${s.aj}/${s.ajTot} (${s.ajRes} rest.)`,s.ajRes<0?"neg":"pos"],["V contables",`${s.vC} / 25`,s.vC>25?"neg":""],["En descanso/fest.",`${s.restW} d.`,s.restW>0?"warn":""],["Extras a pagar",fHM(s.exPay),s.exPay>0?"warn":""],["Desc. a disfrutar",fHM(s.exRest),s.exRest>0?"pos":""],["Bolsa BD / Form DF",`${s.bd}/2 · ${s.df}/2`,(s.bd>2||s.df>2)?"neg":""],["Plus 40€ / Nav.52",`${s.n40*40}€ · ${s.nav} rel.`,s.n40>0?"pos":""]].forEach(([lb,v,cl])=>{
@@ -501,7 +498,7 @@ function exportPDF(mode){
   const cv=document.createElement("canvas");cv.width=CW;cv.height=CH;const ctx=cv.getContext("2d");
   ctx.fillStyle="#ffffff";ctx.fillRect(0,0,CW,CH);ctx.fillStyle="#173d56";ctx.fillRect(36,28,CW-72,72);
   ctx.fillStyle="#ffffff";ctx.font="bold 28px sans-serif";
-  ctx.fillText(mode==="year"?`MI CUADRANTE ${yr} · VIII CONVENIO`:`MI CUADRANTE ${yr} — ${MONTHS[mI]}`,54,60);
+  ctx.fillText(mode==="year"?`Cuadrantes en Atlantic Copper · ${yr}`:`Cuadrantes en Atlantic Copper · ${MONTHS[mI]} ${yr}`,54,60);
   ctx.font="17px sans-serif";
   ctx.fillText(`Perfil: ${state.active} | Alias: ${l.alias} | Teóricas: ${s.teo} | Real: ${s.real} j. (${fHM(s.hTurnos)}) | Obj.: ${tD} j. | Dif.: ${fHM(s.diff)} | V: ${s.vC}/25 | AJ: ${s.aj}/${s.ajTot} | Pagar: ${fHM(s.exPay)} | Disfr.: ${fHM(s.exRest)}`,54,88);
   if(mode==="year"){const gw=(CW-72-45)/4,gh=(CH-150-36)/3;for(let m=0;m<12;m++)drawMonthCanvas(ctx,m,36+(m%4)*(gw+15),116+Math.floor(m/4)*(gh+18),gw,gh,false)}
