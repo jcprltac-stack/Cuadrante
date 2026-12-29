@@ -102,7 +102,7 @@ details summary{cursor:pointer;font-weight:700;padding:4px 0}
         <div class="fld"><label>Extras (min)</label><input type="number" id="dExM" min="0" max="59" value="0"></div>
         <div class="fld"><label>Compensación extras (Art.32)</label><select id="dExMode"><option value="pay">Cobrar al 175%</option><option value="rest">Descansar (×1,5 h)</option></select></div>
         <div class="fld"><label>Cambio empresa s/preaviso</label><select id="dPlus40"><option value="0">No</option><option value="1">Sí (+40 € Art.47)</option></select></div>
-        <div class="fld" style="grid-column:1/-1"><label>Nota / Cambio / Licencia</label><input type="text" id="dNote" placeholder="Ej: Cambio con Juan, vengo en descanso..."></div>
+        <div class="fld" style="grid-column:1/-1"><label>Nota / Cambio / Licencia</label><input type="text" id="dNote" placeholder="Ej: Cambio con Juan, devuelvo bolsa..."></div>
       </div>
       <div id="rWarn" class="badge" style="display:none">Venir en descanso/festivo: suma +1 jornada extra al total trabajado.</div>
       <div class="bar" style="margin-top:10px;margin-bottom:0">
@@ -144,7 +144,7 @@ details summary{cursor:pointer;font-weight:700;padding:4px 0}
         <ul>
           <li><strong>Jornada:</strong> 1.712,25 h/año. Turnos 6-4 (8h 10m/día): 209 j. + 5h 25m muestras/reconocimiento médico (Art. 25.6).</li>
           <li><strong>Vacaciones (25):</strong> 12 V (6T-3D-1V) + bloque 4D+6V+4D (= 13 contables). <strong>AJ oficiales:</strong> A:4 | B:5 | C:7 | D:2 | E:2.</li>
-          <li><strong>Bolsa (Art. 38):</strong> 2 d./año (preaviso 7d). <strong>Formación 16h (Art. 17):</strong> 2 d. o 165%. <strong>Extras (Art. 32):</strong> 175% o ×1,5 descanso.</li>
+          <li><strong>Bolsa (Art. 38):</strong> 2 d./año (a devolver trabajando en D). <strong>Formación 16h (Art. 17):</strong> 2 d. o 165%. <strong>Extras (Art. 32):</strong> 175% o ×1,5 descanso.</li>
           <li><strong>Pluses:</strong> cambio empresa s/preaviso 40 € (Art. 47); bocadillo 15,72 €/día efectivo; Navidad (Art. 52) 24/31 dic T/N y 25 dic/1 ene M.</li>
           <li><strong>Licencias (Anexo VIII):</strong> Matrimonio 15 nat. | Fallec. 3–5 d. | Hospit./reposo 5 lab. | Fuerza mayor 4 d. en horas | Traslado/carné/sedación 1 lab.</li>
         </ul>
@@ -204,7 +204,7 @@ const TOOLS=[
   {id:"AJ",lbl:"AJ · Ajuste",cls:"s-AJ",h:"Toca un día de trabajo para descontar 1 AJ."},
   {id:"VBLOCK",lbl:"Bloque 6V",cls:"s-vblk",h:"(A–E) Toca un día de trabajo para marcar 6V con 4D+4D (= 13 contables)."},
   {id:"V",lbl:"V · Vacaciones",cls:"s-V",h:"En A–E toca una D4; en Ord./Comedor toca un día laborable."},
-  {id:"BD",lbl:"BD · Bolsa (2)",cls:"s-BD",h:"Bolsa de hasta 2 días/año (Art.38)."},
+  {id:"BD",lbl:"BD · Bolsa (2)",cls:"s-BD",h:"Bolsa de hasta 2 días/año (Art.38, a devolver en descanso)."},
   {id:"DF",lbl:"DF · Form. (2)",cls:"s-DF",h:"Hasta 2 días por formación 16h (Art.17)."},
   {id:"L",lbl:"L · Licencia",cls:"s-L",h:"Licencia retribuida (Anexo VIII)."},
   {id:"M",lbl:"M · Mañana",cls:"s-M",h:"Poner Mañana."},{id:"T",lbl:"T · Tarde",cls:"s-T",h:"Poner Tarde."},
@@ -228,20 +228,20 @@ function stats(lt){
       if(isR&&WORK.has(a))restW++;
       const ex=getEx(exs[id]);if(ex.mins>0){if(ex.mode==="rest")exRest+=ex.mins*1.5;else exPay+=ex.mins}
       if(p40[id])n40++;
-      if(!isR&&(mW>0||a==="AJ"||a==="DF"))hSinAJ+=(a==="AJ"||a==="DF"?minsOf(lt,b,m,d):mW);
+      if(!isR&&(mW>0||a==="AJ"||a==="DF"||a==="BD"))hSinAJ+=(a==="AJ"||a==="DF"||a==="BD"?minsOf(lt,b,m,d):mW);
       if(a==="V"){vD++;vMon[m]++}if(a==="AJ")aj++;if(a==="BD")bd++;if(a==="DF")df++;if(a==="L")lic++;
       if(shM&&((m===11&&(d===24||d===31)&&(a==="T"||a==="N"))||(((m===11&&d===25)||(m===0&&d===1))&&a==="M")))nav++;
-      seq.push(a);
+      seq.push({a,b});
     }
   }
   let b6=0;
   if(shM){
     const used=new Set();
     for(let i=0;i<=seq.length-6;i++){
-      let ok=true;for(let k=0;k<6;k++)if(seq[i+k]!=="V"||used.has(i+k)){ok=false;break}
+      let ok=true;for(let k=0;k<6;k++)if(seq[i+k].a!=="V"||!WORK.has(seq[i+k].b)||used.has(i+k)){ok=false;break}
       if(!ok)continue;
-      for(let k=1;k<=4;k++)if(i-k>=0&&seq[i-k]!=="D"){ok=false;break}
-      for(let k=0;k<4;k++)if(i+6+k<seq.length&&seq[i+6+k]!=="D"){ok=false;break}
+      for(let k=1;k<=4;k++)if(i-k>=0&&seq[i-k].b!=="D"){ok=false;break}
+      for(let k=0;k<4;k++)if(i+6+k<seq.length&&seq[i+6+k].b!=="D"){ok=false;break}
       if(ok){b6++;for(let k=0;k<6;k++)used.add(i+k)}
     }
   }
@@ -324,11 +324,10 @@ function renderCal(){
   else{const w=document.createElement("div");w.className="ygrid";for(let m=0;m<12;m++){const bx=document.createElement("div");bx.className="mini";const h=document.createElement("h3");h.textContent=MONTHS[m];bx.append(h,mGrid(m));w.appendChild(bx)}c.appendChild(w)}
 }
 
-// Generador nativo de PDF A4 (funciona offline dentro de la app de iPhone y Android)
 function drawMonthCanvas(ctx,m,x,y,w,h,big){
   const l=cur(),days=new Date(YEAR,m+1,0).getDate(),off=(new Date(YEAR,m,1).getDay()+6)%7;
-  ctx.fillStyle="#173d56";ctx.font=`bold ${big?28:18}px sans-serif`;ctx.fillText(MONTHS[m],x,y+ (big?24:16));
-  const top=y+(big?38:24),cw=w/7,wkH=big?26:16,rows=Math.ceil((off+days)/7),ch=(h- (big?38:24)-wkH)/rows;
+  ctx.fillStyle="#173d56";ctx.font=`bold ${big?28:18}px sans-serif`;ctx.fillText(MONTHS[m],x,y+(big?24:16));
+  const top=y+(big?38:24),cw=w/7,wkH=big?26:16,rows=Math.ceil((off+days)/7),ch=(h-(big?38:24)-wkH)/rows;
   ctx.fillStyle="#64748b";ctx.font=`bold ${big?18:11}px sans-serif`;
   ["L","M","X","J","V","S","D"].forEach((d,i)=>ctx.fillText(d,x+i*cw+cw/2-5,top+14));
   for(let d=1;d<=days;d++){
@@ -346,16 +345,14 @@ function drawMonthCanvas(ctx,m,x,y,w,h,big){
     if(l.notes[id]){ctx.fillStyle="#0f172a";ctx.beginPath();ctx.arc(cx+bw-7,cy+8,big?4:2.5,0,7);ctx.fill()}
   }
 }
-function buildPdfBlob(canvas,pw,ph){
-  const bin=atob(canvas.toDataURL("image/jpeg",0.92).split(",")[1]),jpg=new Uint8Array(bin.length);
+function buildPdfBlob(cv,pw,ph){
+  const bin=atob(cv.toDataURL("image/jpeg",0.92).split(",")[1]),jpg=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);
   const enc=s=>new TextEncoder().encode(s),stm=`q ${pw.toFixed(2)} 0 0 ${ph.toFixed(2)} 0 0 cm /Im0 Do Q\n`;
-  const o1="1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
-  o2="2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+  const o1="1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",o2="2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
   o3=`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw.toFixed(2)} ${ph.toFixed(2)}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`,
-  o4a=`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`,
-  o4b="\nendstream\nendobj\n",
-  o5=`5 0 obj\n<< /Length ${stm.length} >>\nstream\n${stm}endstream\nendobj\n`;
+  o4a=`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`,
+  o4b="\nendstream\nendobj\n",o5=`5 0 obj\n<< /Length ${stm.length} >>\nstream\n${stm}endstream\nendobj\n`;
   const p0=enc("%PDF-1.4\n"),p1=enc(o1),p2=enc(o2),p3=enc(o3),p4a=enc(o4a),p4b=enc(o4b),p5=enc(o5);
   let off=p0.length;const offs=[off];off+=p1.length;offs.push(off);off+=p2.length;offs.push(off);off+=p3.length;offs.push(off);off+=p4a.length+jpg.length+p4b.length;offs.push(off);off+=p5.length;
   const xref="xref\n0 6\n0000000000 65535 f \n"+offs.map(n=>`${String(n).padStart(10,"0")} 00000 n \n`).join("")+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${off}\n%%EOF`;
@@ -371,7 +368,6 @@ function exportPDF(mode){
   ctx.fillText(mode==="year"?`MI CUADRANTE ${YEAR} · VIII CONVENIO`:`MI CUADRANTE ${YEAR} — ${MONTHS[mI]}`,54,60);
   ctx.font="17px sans-serif";
   ctx.fillText(`Perfil: ${state.active} | Alias: ${l.alias} | Teóricas: ${s.teo} | Real: ${s.real} j. (${fHM(s.hTurnos)}) | Obj.: ${tD} j. | Dif.: ${fHM(s.diff)} | V: ${s.vC}/25 | AJ: ${s.aj}/${s.ajTot} | Extras: ${fHM(s.exPay)}`,54,88);
-
   if(mode==="year"){
     const gw=(CW-72-45)/4,gh=(CH-150-36)/3;
     for(let m=0;m<12;m++)drawMonthCanvas(ctx,m,36+(m%4)*(gw+15),116+Math.floor(m/4)*(gh+18),gw,gh,false);
@@ -392,14 +388,10 @@ function exportPDF(mode){
   }
   ctx.fillStyle="#475569";ctx.font="14px sans-serif";
   ctx.fillText("M mañana | T tarde | N noche | O ordinaria | I intensiva | D descanso | F festivo | V vacaciones | AJ ajuste | BD bolsa | DF form.16h | L licencia | borde rojo festivo.",36,CH-20);
-
   const fname=mode==="year"?`Cuadrante-${state.active}-${YEAR}.pdf`:`Cuadrante-${state.active}-${MONTHS[mI]}-${YEAR}.pdf`;
   const blob=buildPdfBlob(cv,PW,PH),file=new File([blob],fname,{type:"application/pdf"});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){
-    navigator.share({files:[file],title:fname}).catch(()=>{});
-  }else{
-    const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=fname;a.click();
-  }
+  if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:fname}).catch(()=>{});
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fname;a.click()}
 }
 
 function syncCfg(){const l=cur();$("cAlias").value=l.alias;$("cOff").value=l.startOffset;$("cFebJump").value=String(state.g.febJump);$("cMin").value=state.g.shiftMins;$("cTH").value=Math.floor(state.g.targetMins/60);$("cTM").value=state.g.targetMins%60;$("cVacH").value=String(state.g.vacH)}
