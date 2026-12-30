@@ -28,6 +28,7 @@ main{padding:11px;max-width:1100px;margin:auto}
 .met strong{font-size:13px}
 .pos strong{color:#15803d}.neg strong{color:#b91c1c}.warn strong{color:#b45309}
 .vbox{margin-top:9px;padding-top:9px;border-top:1px solid #e2e8f0;font-size:12px}
+.cont{margin-top:6px;padding:6px 9px;border-radius:8px;background:#e0f2fe;color:#0c4a6e;font-size:12px;font-weight:600}
 .pills{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:6px}
 @media(max-width:480px){.pills{grid-template-columns:repeat(6,1fr)}}
 .pill{text-align:center;padding:3px 2px;border-radius:6px;font-size:10.5px;font-weight:700;background:#f1f5f9;color:var(--mut);border:1px solid #e2e8f0}
@@ -129,7 +130,14 @@ details summary{cursor:pointer;font-weight:700;padding:4px 0}
       <summary>Configuración: años, festivos locales, motivos y copia</summary>
       <div class="fgrid">
         <div class="fld"><label>Alias (perfil actual)</label><input type="text" id="cAlias"></div>
-        <div class="fld"><label>Base 1 enero 2027 (solo A–E)</label><select id="cOff"><option value="0">1: M1</option><option value="1">2: M2</option><option value="2">3: T1</option><option value="3">4: T2</option><option value="4">5: N1</option><option value="5">6: N2</option><option value="6">7: D1</option><option value="7">8: D2</option><option value="8">9: D3</option><option value="9">10: D4</option></select></div>
+        <div class="fld"><label>Inicio 1 enero (solo A–E)</label><select id="cOff"><option value="0">1: M1</option><option value="1">2: M2</option><option value="2">3: T1</option><option value="3">4: T2</option><option value="4">5: N1</option><option value="5">6: N2</option><option value="6">7: D1</option><option value="7">8: D2</option><option value="8">9: D3</option><option value="9">10: D4</option></select></div>
+        <div class="fld">
+          <label>Cambio de año (letras A–E)</label>
+          <select id="cYMode">
+            <option value="fixed">Plantilla fija (cambias tú de letra cada año)</option>
+            <option value="auto">Continuidad automática (misma pestaña)</option>
+          </select>
+        </div>
         <div class="fld"><label>Ajuste Feb→Mar (no bisiestos)</label><select id="cFebJump"><option value="1">Sí (+1 paso, Convenio)</option><option value="0">No (6-4 puro)</option></select></div>
         <div class="fld"><label>Jornada turno A–E (min)</label><input type="number" id="cMin" min="60" max="1440"></div>
         <div class="fld"><label>Objetivo A–E (horas)</label><input type="number" id="cTH" min="0"></div>
@@ -187,13 +195,20 @@ details summary{cursor:pointer;font-weight:700;padding:4px 0}
 
   <section class="card">
     <details>
-      <summary>Guía rápida del VIII Convenio (Atlantic Copper)</summary>
+      <summary>Guía rápida del VIII Convenio y Cambio de Letra anual</summary>
       <div class="guide">
         <ul>
+          <li><strong>Cambio de letra al cambiar de año (continuidad 31 dic → 1 ene):</strong> cada letra mantiene su calendario base y al terminar el 31 de diciembre cambias a la letra cuyo 1 de enero sigue tu ciclo sin cortar descansos:
+            <br>· Si acabas en <strong>N2</strong> (2ª noche, Letra C) → pasas el 1 ene a <strong>D1</strong> (1º descanso, <strong>Letra E</strong> en plantilla oficial).
+            <br>· Si acabas en <strong>M2</strong> (2ª mañana, Letra E) → pasas a <strong>T1</strong> (<strong>Letra A</strong>).
+            <br>· Si acabas en <strong>D2</strong> (2º descanso, Letra A) → pasas a <strong>D3</strong> (<strong>Letra B</strong>).
+            <br>· Si acabas en <strong>T2</strong> (2ª tarde, Letra B) → pasas a <strong>N1</strong> (<strong>Letra D</strong>).
+            <br>· Si acabas en <strong>D4</strong> (4º descanso, Letra D) → pasas a <strong>M1</strong> (<strong>Letra C</strong>).
+            <br><em>(En Configuración puedes elegir "Plantilla fija" para cambiar tú de letra cada año, o "Continuidad automática" para que la app siga tu turno dentro de la misma pestaña).</em></li>
           <li><strong>Jornada:</strong> 1.712,25 h/año. Turnos 6-4 (8h 10m/día): 209 j. + 5h 25m muestras/reconocimiento médico (Art. 25.6).</li>
-          <li><strong>Vacaciones (25):</strong> 12 V (6T-3D-1V) + bloque 4D+6V+4D (= 13 contables). <strong>Rotación anual:</strong> cada año avanza automáticamente según el fin de año anterior (sin salto en bisiestos).</li>
-          <li><strong>Bolsa (Art. 38):</strong> 2 d./año (a devolver trabajando en D). <strong>Formación 16h (Art. 17):</strong> 2 d. o 165%. <strong>Extras (Art. 32):</strong> 175% o ×1,5 descanso.</li>
-          <li><strong>Pluses:</strong> cambio empresa s/preaviso 40 € (Art. 47); bocadillo 15,72 €/día efectivo; Navidad (Art. 52) 24/31 dic T/N y 25 dic/1 ene M.</li>
+          <li><strong>Vacaciones (25):</strong> 12 V (6T-3D-1V) + bloque 4D+6V+4D (= 13 contables).</li>
+          <li><strong>Bolsa (Art. 38):</strong> 2 d./año (a devolver en D). <strong>Formación 16h (Art. 17):</strong> 2 d. o 165%. <strong>Extras (Art. 32):</strong> 175% o ×1,5 descanso.</li>
+          <li><strong>Pluses:</strong> cambio empresa s/preaviso 40 € (Art. 47); bocadillo 15,72 €/día; Navidad (Art. 52) 24/31 dic T/N y 25 dic/1 ene M.</li>
         </ul>
       </div>
     </details>
@@ -201,6 +216,7 @@ details summary{cursor:pointer;font-weight:700;padding:4px 0}
 </main>
 <script>
 const CYCLE=["M","M","T","T","N","N","D","D","D","D"],WORK=new Set(["M","T","N","O","I"]),
+CNAME=["M1","M2","T1","T2","N1","N2","D1","D2","D3","D4"],
 MODES=["A","B","C","D","E","ORD","COM"],MSHORT=["E","F","M","A","M","J","J","A","S","O","N","D"],
 MONTHS=["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"],
 KEY="cuadrante-ac-v11",OLD_KEY="cuadrante-2027-ac-v10",
@@ -225,6 +241,7 @@ function defHolsFor(yr){
 function yearSteps(y){return isLeap(y)?366:(365+(Number(state.g.febJump)!==0?1:0))}
 function startOffForYear(base2027,yr){
   let o=Number(base2027);
+  if(state.g.yearMode==="fixed")return o;
   if(yr>2027)for(let y=2027;y<yr;y++)o=(o+yearSteps(y))%10;
   else if(yr<2027)for(let y=2026;y>=yr;y--)o=((o-yearSteps(y))%10+10)%10;
   return o;
@@ -263,7 +280,7 @@ function defL(lt){
 
 let state={
   year:2027,active:"C",
-  g:{shiftMins:490,targetMins:209*490,vacH:0,febJump:1,licReasons:[...DEF_LIC],payModes:DEF_PAY.map(x=>({...x}))},
+  g:{shiftMins:490,targetMins:209*490,vacH:0,febJump:1,yearMode:"fixed",licReasons:[...DEF_LIC],payModes:DEF_PAY.map(x=>({...x}))},
   holsByYear:{2027:{...HOLS_2027}},
   letters:Object.fromEntries(MODES.map(m=>[m,defL(m)]))
 };
@@ -351,6 +368,13 @@ function stats(lt,yr=state.year){
   return{teo,real,restW,exPay,exRest,hTurnos,tgt,diff:(hTurnos-res6V)-tgt,aj,ajTot,ajRes:ajTot-aj,vD,vC,b6,sV,vMon,bd,df,lic,n40,nav,shM,ajUnit,res6V};
 }
 
+function nextYearLetterInfo(lt,yr){
+  if(!isSh(lt))return"";
+  const p31=cyclePos(yr,11,31,state.letters[lt].startOffset),nextPos=(p31+1)%10;
+  const match=["A","B","C","D","E"].find(x=>state.letters[x].startOffset===nextPos);
+  return`Fin ${yr} (31 dic): ${CNAME[p31]} → 1 ene ${yr+1}: ${CNAME[nextPos]}${match?` (Letra ${match} en plantilla fija)`:""}`;
+}
+
 function renderLetters(){
   const b=$("lbar");b.replaceChildren();
   MODES.forEach(lt=>{
@@ -387,6 +411,8 @@ function renderSummary(){
   const pl=document.createElement("div");pl.className="pills";
   MSHORT.forEach((ms,i)=>{const p=document.createElement("div");p.className=`pill ${s.vMon[i]>0?"done":""}`;p.textContent=`${ms}:${s.vMon[i]}`;pl.appendChild(p)});
   vb.append(inf,pl);
+  const nxt=nextYearLetterInfo(state.active,state.year);
+  if(nxt){const ct=document.createElement("div");ct.className="cont";ct.textContent=nxt;vb.appendChild(ct)}
 }
 function mGrid(m){
   const l=cur(),yr=state.year,hMap=holsObj(yr),days=new Date(yr,m+1,0).getDate(),g=document.createElement("div");g.className="grid";
@@ -526,7 +552,7 @@ function exportPDF(mode){
   else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fname;a.click()}
 }
 
-function syncCfg(){const l=cur();$("cAlias").value=l.alias;$("cOff").value=l.startOffset;$("cFebJump").value=String(state.g.febJump);$("cMin").value=state.g.shiftMins;$("cTH").value=Math.floor(state.g.targetMins/60);$("cTM").value=state.g.targetMins%60;$("cVacH").value=String(state.g.vacH);$("hDate").value=`${state.year}-01-01`}
+function syncCfg(){const l=cur();$("cAlias").value=l.alias;$("cOff").value=l.startOffset;$("cYMode").value=state.g.yearMode||"fixed";$("cFebJump").value=String(state.g.febJump);$("cMin").value=state.g.shiftMins;$("cTH").value=Math.floor(state.g.targetMins/60);$("cTM").value=state.g.targetMins%60;$("cVacH").value=String(state.g.vacH);$("hDate").value=`${state.year}-01-01`}
 function renderAll(){renderLetters();renderSummary();renderCal();renderCustomManagers()}
 
 $("ySel").onchange=()=>{state.year=Number($("ySel").value);MODES.forEach(m=>ensureYearInited(m,state.year));$("dpanel").style.display="none";save();syncCfg();renderAll()};
@@ -537,7 +563,7 @@ $("dClose").onclick=()=>{$("dpanel").style.display="none"};
 $("vMon").onclick=()=>{vmode="month";$("vMon").className="acttab";$("vYear").className="sec";renderCal()};
 $("vYear").onclick=()=>{vmode="year";$("vYear").className="acttab";$("vMon").className="sec";renderCal()};
 $("mSel").onchange=renderCal;
-$("cSave").onclick=()=>{const l=cur();l.alias=$("cAlias").value.trim()||state.active;l.startOffset=Number($("cOff").value)||0;state.g.febJump=Number($("cFebJump").value);state.g.shiftMins=Number($("cMin").value)||490;state.g.targetMins=(Number($("cTH").value)||0)*60+(Number($("cTM").value)||0);state.g.vacH=Number($("cVacH").value)||0;save();renderAll()};
+$("cSave").onclick=()=>{const l=cur();l.alias=$("cAlias").value.trim()||state.active;l.startOffset=Number($("cOff").value)||0;state.g.yearMode=$("cYMode").value;state.g.febJump=Number($("cFebJump").value);state.g.shiftMins=Number($("cMin").value)||490;state.g.targetMins=(Number($("cTH").value)||0)*60+(Number($("cTM").value)||0);state.g.vacH=Number($("cVacH").value)||0;save();renderAll()};
 $("b12V").onclick=()=>{put12V(cur(),state.active,state.year);save();renderAll()};
 $("b209").onclick=()=>{state.g.targetMins=209*(Number($("cMin").value)||490);syncCfg();save();renderAll()};
 $("b1712").onclick=()=>{state.g.targetMins=1712*60+15;syncCfg();save();renderAll()};
