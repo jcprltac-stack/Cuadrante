@@ -17,6 +17,7 @@ header h1{margin:0;font-size:1.08rem}
 .ysel{background:#0f2c40;color:#fff;border:1px solid #3b6987;font-weight:800;font-size:15px;padding:6px 10px;border-radius:8px}
 main{padding:10px;max-width:1100px;margin:auto}
 .card{background:var(--card);padding:11px;margin-bottom:10px;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cal-title{margin:0 0 8px;font-size:1rem;font-weight:800;color:var(--pri)}
 .lbar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 @media(max-width:600px){.lbar{grid-template-columns:repeat(4,1fr)}}
 .lbtn{padding:6px 3px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:var(--txt);font-weight:800;font-size:12px;cursor:pointer}
@@ -39,6 +40,7 @@ button{background:var(--acc);color:#fff;border:none;font-weight:600;cursor:point
 button.sec{background:#e2e8f0;color:var(--txt)}
 button.acttab{background:var(--pri);color:#fff}
 button.pdf{background:#0f766e}
+.tools-wrap{margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0}
 .brushes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:7px}
 @media(max-width:440px){.brushes{grid-template-columns:repeat(3,1fr)}}
 .brush{padding:7px 4px;font-size:11.5px;border-radius:8px;border:2px solid transparent;color:#0f172a;font-weight:700}
@@ -62,8 +64,8 @@ details summary{cursor:pointer;font-weight:700;padding:3px 0}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px;margin-top:7px}
 .fld label{display:block;font-size:11.5px;color:var(--mut);margin-bottom:2px}
 .fld input,.fld select{width:100%}
-.hint{font-size:12px;color:#0369a1;margin-bottom:8px;font-weight:600;min-height:15px}
-.dpanel{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin-bottom:10px}
+.hint{font-size:12px;color:#0369a1;margin:0;font-weight:600;min-height:15px}
+.dpanel{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin-bottom:9px}
 .badge{display:inline-block;background:#fef08a;color:#854d0e;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;margin-top:6px}
 .subsec{margin-top:12px;padding-top:9px;border-top:1px solid #e2e8f0}
 .subsec h4{margin:0 0 6px;font-size:13px;color:var(--pri)}
@@ -88,6 +90,7 @@ details summary{cursor:pointer;font-weight:700;padding:3px 0}
   </section>
 
   <section class="card">
+    <h2 class="cal-title" id="calMsgView">Tu calendario anual</h2>
     <div class="bar">
       <button type="button" id="vMon" class="acttab">Vista Mes</button>
       <button type="button" id="vYear" class="sec">Vista Año</button>
@@ -95,28 +98,32 @@ details summary{cursor:pointer;font-weight:700;padding:3px 0}
       <button type="button" id="pMon" class="pdf">PDF Mes (A4)</button>
       <button type="button" id="pYear" class="pdf">PDF Año (A4)</button>
     </div>
-    <div class="brushes" id="brushes"></div>
-    <div class="hint" id="hint"></div>
-    <div id="dpanel" class="dpanel" style="display:none">
-      <strong id="dTitle" style="display:block"></strong>
-      <small id="dBase" style="color:var(--mut);display:block;margin-bottom:5px"></small>
-      <div class="fgrid">
-        <div class="fld"><label>Turno realizado</label><select id="dShift"><option value="BASE">Turno base</option><option value="M">M · Mañana</option><option value="T">T · Tarde</option><option value="N">N · Noche</option><option value="O">O · Ordinaria</option><option value="I">I · Intensiva (6,5h)</option><option value="D">D · Descanso</option><option value="V">V · Vacaciones</option><option value="AJ">AJ · Ajuste</option><option value="BD">BD · Bolsa (Art.38)</option><option value="DF">DF · Form. 16h (Art.17)</option><option value="L">L · Licencia</option></select></div>
-        <div class="fld"><label>Motivo licencia (L)</label><select id="dLicR"></select></div>
-        <div class="fld"><label>Extras (horas)</label><input type="number" id="dExH" min="0" max="24" value="0"></div>
-        <div class="fld"><label>Extras (min)</label><input type="number" id="dExM" min="0" max="59" value="0"></div>
-        <div class="fld"><label>Disfrutar / Pagar</label><select id="dExMode"></select></div>
-        <div class="fld"><label>Cambio s/preaviso</label><select id="dPlus40"><option value="0">No</option><option value="1">Sí (+40€ Art.47)</option></select></div>
-        <div class="fld" style="grid-column:1/-1"><label>Nota / Cambio</label><input type="text" id="dNote" placeholder="Ej: Cambio con Juan, devuelvo bolsa..."></div>
-      </div>
-      <div id="rWarn" class="badge" style="display:none">Venir en descanso/festivo: suma +1 jornada extra al total.</div>
-      <div class="bar" style="margin-top:9px;margin-bottom:0">
-        <button type="button" id="dSave">Guardar</button>
-        <button type="button" id="dClear" class="sec">Limpiar</button>
-        <button type="button" id="dClose" class="sec">Cerrar</button>
-      </div>
-    </div>
+
     <div id="cal"></div>
+
+    <div class="tools-wrap">
+      <div id="dpanel" class="dpanel" style="display:none">
+        <strong id="dTitle" style="display:block"></strong>
+        <small id="dBase" style="color:var(--mut);display:block;margin-bottom:5px"></small>
+        <div class="fgrid">
+          <div class="fld"><label>Turno realizado</label><select id="dShift"><option value="BASE">Turno base</option><option value="M">M · Mañana</option><option value="T">T · Tarde</option><option value="N">N · Noche</option><option value="O">O · Ordinaria</option><option value="I">I · Intensiva (6,5h)</option><option value="D">D · Descanso</option><option value="V">V · Vacaciones</option><option value="AJ">AJ · Ajuste</option><option value="BD">BD · Bolsa (Art.38)</option><option value="DF">DF · Form. 16h (Art.17)</option><option value="L">L · Licencia</option></select></div>
+          <div class="fld"><label>Motivo licencia (L)</label><select id="dLicR"></select></div>
+          <div class="fld"><label>Extras (horas)</label><input type="number" id="dExH" min="0" max="24" value="0"></div>
+          <div class="fld"><label>Extras (min)</label><input type="number" id="dExM" min="0" max="59" value="0"></div>
+          <div class="fld"><label>Disfrutar / Pagar</label><select id="dExMode"></select></div>
+          <div class="fld"><label>Cambio s/preaviso</label><select id="dPlus40"><option value="0">No</option><option value="1">Sí (+40€ Art.47)</option></select></div>
+          <div class="fld" style="grid-column:1/-1"><label>Nota / Cambio</label><input type="text" id="dNote" placeholder="Ej: Cambio con Juan, devuelvo bolsa..."></div>
+        </div>
+        <div id="rWarn" class="badge" style="display:none">Venir en descanso/festivo: suma +1 jornada extra al total.</div>
+        <div class="bar" style="margin-top:9px;margin-bottom:0">
+          <button type="button" id="dSave">Guardar</button>
+          <button type="button" id="dClear" class="sec">Limpiar</button>
+          <button type="button" id="dClose" class="sec">Cerrar</button>
+        </div>
+      </div>
+      <div class="brushes" id="brushes"></div>
+      <div class="hint" id="hint"></div>
+    </div>
   </section>
 
   <section class="card">
@@ -128,6 +135,7 @@ details summary{cursor:pointer;font-weight:700;padding:3px 0}
     <details>
       <summary>Configuración: años, festivos locales, motivos y copia</summary>
       <div class="fgrid">
+        <div class="fld" style="grid-column:1/-1"><label>Mensaje personalizado (sobre el calendario)</label><input type="text" id="cMsg" placeholder="Tu calendario anual"></div>
         <div class="fld"><label>Alias (perfil actual)</label><input type="text" id="cAlias"></div>
         <div class="fld"><label>Inicio 1 ene (esta letra)</label><select id="cOff"><option value="0">1: M1</option><option value="1">2: M2</option><option value="2">3: T1</option><option value="3">4: T2</option><option value="4">5: N1</option><option value="5">6: N2</option><option value="6">7: D1</option><option value="7">8: D2</option><option value="8">9: D3</option><option value="9">10: D4</option></select></div>
         <div class="fld"><label>Al cambiar de año (A–E)</label><select id="cAutoSwitch"><option value="1">Saltar a nueva letra (D→C→E→A→B)</option><option value="0">Mantener misma letra</option></select></div>
@@ -242,7 +250,7 @@ function defL(lt){
   return{alias:al[lt],startOffset:off[lt],overrides:{},notes:{},extras:{},plus40:{},licReasons:{},inited:{}};
 }
 
-let state={year:2027,active:"C",g:{shiftMins:490,targetMins:209*490,vacH:0,febJump:1,autoSwitchYear:1,licReasons:[...DEF_LIC],payModes:DEF_PAY.map(x=>({...x}))},holsByYear:{2027:{...HOLS_2027}},letters:Object.fromEntries(MODES.map(m=>[m,defL(m)]))};
+let state={year:2027,active:"C",g:{calMsg:"Tu calendario anual",shiftMins:490,targetMins:209*490,vacH:0,febJump:1,autoSwitchYear:1,licReasons:[...DEF_LIC],payModes:DEF_PAY.map(x=>({...x}))},holsByYear:{2027:{...HOLS_2027}},letters:Object.fromEntries(MODES.map(m=>[m,defL(m)]))};
 try{
   const s=JSON.parse(localStorage.getItem(KEY));
   if(s&&s.letters)state={...state,...s,g:{...state.g,...(s.g||{})},letters:{...state.letters,...s.letters},holsByYear:{...state.holsByYear,...(s.holsByYear||{})}};
@@ -331,6 +339,7 @@ function renderBrushes(){
 }
 function renderSummary(){
   const l=cur(),s=stats(state.active),tD=(s.tgt/s.ajUnit).toFixed(2).replace(/\.00$/,"");
+  $("calMsgView").textContent=state.g.calMsg||"Tu calendario anual";
   $("hdrSub").textContent=`Año ${state.year} · Perfil: ${state.active} · Alias: ${l.alias} · Jornada: ${s.shM?fHM(state.g.shiftMins):(state.active==="ORD"?"8 h":"8,75 h / 6,5 h")}`;
   $("ySel").value=String(state.year);
   const g=$("sgrid");g.replaceChildren();
@@ -450,7 +459,7 @@ function exportPDF(mode){
   else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fname;a.click()}
 }
 
-function syncCfg(){const l=cur();$("cAlias").value=l.alias;$("cOff").value=l.startOffset;$("cAutoSwitch").value=String(state.g.autoSwitchYear!==0?1:0);$("cFebJump").value=String(state.g.febJump);$("cMin").value=state.g.shiftMins;$("cTH").value=Math.floor(state.g.targetMins/60);$("cTM").value=state.g.targetMins%60;$("cVacH").value=String(state.g.vacH);$("hDate").value=`${state.year}-01-01`}
+function syncCfg(){const l=cur();$("cMsg").value=state.g.calMsg||"Tu calendario anual";$("cAlias").value=l.alias;$("cOff").value=l.startOffset;$("cAutoSwitch").value=String(state.g.autoSwitchYear!==0?1:0);$("cFebJump").value=String(state.g.febJump);$("cMin").value=state.g.shiftMins;$("cTH").value=Math.floor(state.g.targetMins/60);$("cTM").value=state.g.targetMins%60;$("cVacH").value=String(state.g.vacH);$("hDate").value=`${state.year}-01-01`}
 function renderAll(){renderLetters();renderSummary();renderCal();renderCustomManagers()}
 
 $("ySel").onchange=()=>{const oldYr=state.year,newYr=Number($("ySel").value);if(Number(state.g.autoSwitchYear)!==0)state.active=nextLetterOnYearChange(state.active,oldYr,newYr);state.year=newYr;MODES.forEach(m=>ensureYearInited(m,state.year));$("dpanel").style.display="none";save();syncCfg();renderAll()};
@@ -461,7 +470,7 @@ $("dClose").onclick=()=>{$("dpanel").style.display="none"};
 $("vMon").onclick=()=>{vmode="month";$("vMon").className="acttab";$("vYear").className="sec";renderCal()};
 $("vYear").onclick=()=>{vmode="year";$("vYear").className="acttab";$("vMon").className="sec";renderCal()};
 $("mSel").onchange=renderCal;
-$("cSave").onclick=()=>{const l=cur();l.alias=$("cAlias").value.trim()||state.active;l.startOffset=Number($("cOff").value)||0;state.g.autoSwitchYear=Number($("cAutoSwitch").value);state.g.febJump=Number($("cFebJump").value);state.g.shiftMins=Number($("cMin").value)||490;state.g.targetMins=(Number($("cTH").value)||0)*60+(Number($("cTM").value)||0);state.g.vacH=Number($("cVacH").value)||0;save();renderAll()};
+$("cSave").onclick=()=>{const l=cur();state.g.calMsg=$("cMsg").value.trim()||"Tu calendario anual";l.alias=$("cAlias").value.trim()||state.active;l.startOffset=Number($("cOff").value)||0;state.g.autoSwitchYear=Number($("cAutoSwitch").value);state.g.febJump=Number($("cFebJump").value);state.g.shiftMins=Number($("cMin").value)||490;state.g.targetMins=(Number($("cTH").value)||0)*60+(Number($("cTM").value)||0);state.g.vacH=Number($("cVacH").value)||0;save();renderAll()};
 $("b12V").onclick=()=>{put12V(cur(),state.active,state.year);save();renderAll()};
 $("b209").onclick=()=>{state.g.targetMins=209*(Number($("cMin").value)||490);syncCfg();save();renderAll()};
 $("b1712").onclick=()=>{state.g.targetMins=1712*60+15;syncCfg();save();renderAll()};
