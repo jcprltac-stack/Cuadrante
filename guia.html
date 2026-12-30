@@ -11,6 +11,7 @@ header{background:#173d56;color:#fff;padding:16px;text-align:center}
 header h1{margin:0;font-size:1.25rem}
 main{max-width:800px;margin:auto;padding:14px}
 .card{background:#fff;padding:15px;border-radius:12px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sec-card{border-left:5px solid #15803d}
 h2{margin:0 0 8px;color:#173d56;font-size:1.05rem}
 ul,ol{margin:4px 0 6px 18px;padding:0}
 li{margin-bottom:4px;font-size:14px}
@@ -27,38 +28,47 @@ li{margin-bottom:4px;font-size:14px}
   <button class="btn" id="dlPdf">Descargar Manual en PDF (A4)</button>
 
   <section class="card">
-    <h2>1. Enlace oficial de la aplicación</h2>
+    <h2>1. Enlace de la aplicación</h2>
     <div class="url">https://jcprltac-stack.github.io/Cuadrante/</div>
-    <p style="font-size:13px;margin:8px 0 0">Cada persona guarda sus cambios en su propio teléfono. Funciona sin cobertura una vez instalada.</p>
+    <p style="font-size:13px;margin:8px 0 0">Funciona sin cobertura una vez instalada en tu móvil.</p>
+  </section>
+
+  <section class="card sec-card">
+    <h2>2. Seguridad y privacidad (por qué es 100% segura)</h2>
+    <ul>
+      <li><strong>Tus datos son solo tuyos:</strong> todo lo que apuntas (turnos, vacaciones, extras o notas) se guarda únicamente en la memoria de <strong>tu propio teléfono</strong>. Nadie (ni compañeros ni el autor del enlace) puede ver lo que anotas.</li>
+      <li><strong>Sin acceso a tu móvil:</strong> funciona aislada dentro de Safari o Chrome; <strong>no puede acceder</strong> a tus fotos, contactos, WhatsApp, ubicación, cámara ni cuentas bancarias.</li>
+      <li><strong>Sin servidores ni rastreadores:</strong> no envía datos a internet, no tiene publicidad ni descarga programas ocultos.</li>
+    </ul>
   </section>
 
   <section class="card">
-    <h2>2. Instalación en Android (Chrome) e iPhone (Safari)</h2>
+    <h2>3. Instalación en Android (Chrome) e iPhone (Safari)</h2>
     <ul>
       <li><strong>Android (Chrome):</strong> abre el enlace → menú <strong>⋮</strong> (arriba derecha) → <strong>"Instalar aplicación"</strong> o <strong>"Añadir a pantalla de inicio"</strong>.</li>
-      <li><strong>iPhone (Safari):</strong> abre el enlace en <strong>Safari</strong> → botón <strong>Compartir</strong> abajo → <strong>"Añadir a pantalla de inicio"</strong> → <strong>Añadir</strong>.</li>
+      <li><strong>iPhone (Safari):</strong> abre el enlace en <strong>Safari</strong> (no desde WhatsApp directo) → botón <strong>Compartir</strong> abajo → <strong>"Añadir a pantalla de inicio"</strong> → <strong>Añadir</strong>.</li>
     </ul>
   </section>
 
   <section class="card">
-    <h2>3. Cambio de letra cada 1 de enero (continuidad anual)</h2>
-    <p style="font-size:14px;margin:0 0 6px">Los ciclos de cada letra son siempre fijos todos los años (<code>C:M1 · E:D1 · A:T1 · B:D3 · D:N1</code>). Para continuar tu turno sin cortes el 1 de enero, cambias a la siguiente letra automáticamente al cambiar el año arriba:</p>
+    <h2>4. Cambio de letra cada 1 de enero (continuidad anual)</h2>
+    <p style="font-size:14px;margin:0 0 6px">Los ciclos de cada letra son fijos todos los años (<code>C:M1 · E:D1 · A:T1 · B:D3 · D:N1</code>). Al cambiar el año arriba, la app salta automáticamente a tu nueva letra para continuar tu turno sin cortes:</p>
     <ul>
-      <li><strong>D</strong> (acaba 31 dic en <strong>D4</strong> último descanso) → pasa a <strong>C</strong> (1 ene en <strong>M1</strong> primera mañana)</li>
-      <li><strong>C</strong> (acaba 31 dic en <strong>N2</strong> segunda noche) → pasa a <strong>E</strong> (1 ene en <strong>D1</strong> primer descanso)</li>
-      <li><strong>E</strong> (acaba 31 dic en <strong>M2</strong> segunda mañana) → pasa a <strong>A</strong> (1 ene en <strong>T1</strong> primera tarde)</li>
-      <li><strong>A</strong> (acaba 31 dic en <strong>D2</strong> segundo descanso) → pasa a <strong>B</strong> (1 ene en <strong>D3</strong> tercer descanso)</li>
-      <li><strong>B</strong> (acaba 31 dic en <strong>T2</strong> segunda tarde) → pasa a <strong>D</strong> (1 ene en <strong>N1</strong> primera noche)</li>
+      <li><strong>D</strong> (acaba en <strong>D4</strong> último descanso) → pasa a <strong>C</strong> (empieza en <strong>M1</strong> primera mañana)</li>
+      <li><strong>C</strong> (acaba en <strong>N2</strong> segunda noche) → pasa a <strong>E</strong> (empieza en <strong>D1</strong> primer descanso)</li>
+      <li><strong>E</strong> (acaba en <strong>M2</strong> segunda mañana) → pasa a <strong>A</strong> (empieza en <strong>T1</strong> primera tarde)</li>
+      <li><strong>A</strong> (acaba en <strong>D2</strong> segundo descanso) → pasa a <strong>B</strong> (empieza en <strong>D3</strong> tercer descanso)</li>
+      <li><strong>B</strong> (acaba en <strong>T2</strong> segunda tarde) → pasa a <strong>D</strong> (empieza en <strong>N1</strong> primera noche)</li>
     </ul>
   </section>
 
   <section class="card">
-    <h2>4. Uso diario y configuración personalizada</h2>
+    <h2>5. Uso diario y configuración personalizada</h2>
     <ul>
-      <li><strong>Perfiles y AJ:</strong> elige tu letra (<strong>A–E</strong>) o <strong>Ord. 8h / Comedor</strong>. En turnos 6-4 (8h 10m) el objetivo son <strong>209 jornadas</strong> (1706h 50m), dejando el resto hasta 1.712,25 h para reconocimientos médicos (Art. 25.6). Los AJ se calculan solos (A:4, B:5, C:7, D:2, E:2).</li>
+      <li><strong>Perfiles y AJ:</strong> elige tu letra (<strong>A–E</strong>) o <strong>Ord. 8h / Comedor</strong>. En 6-4 (8h 10m) el objetivo son <strong>209 jornadas</strong> (1706h 50m), dejando el resto hasta 1.712,25 h para reconocimientos médicos (Art. 25.6). Los AJ se calculan solos (A:4, B:5, C:7, D:2, E:2).</li>
       <li><strong>Vacaciones (25):</strong> las <strong>12 V</strong> mensuales van repartidas en D4 (<em>6T-3D-1V</em>). Para tus otras 13 contables, pulsa <strong>Bloque 6V</strong> y toca un día de trabajo (marca 6V entre 4D+4D).</li>
-      <li><strong>Cambios, descansos, extras y permisos:</strong> con <strong>Cambio / Extra</strong> toca cualquier día para cambiar turno, venir en descanso (<em>+Desc</em>), añadir extras (cobrar o disfrutar), marcar <strong>Plus 40€</strong> (Art. 47) o elegir motivo de licencia (L).</li>
-      <li><strong>Personalización en Configuración:</strong> puedes añadir <strong>festivos locales</strong> por año, tus propios <strong>motivos de licencias</strong> y tus opciones de <strong>Disfrutar / Pagar</strong>.</li>
+      <li><strong>Cambios, descansos, extras y permisos:</strong> debajo del calendario, con <strong>Cambio / Extra</strong> toca cualquier día para cambiar turno, venir en descanso (<em>+Desc</em>), añadir extras (cobrar o disfrutar), marcar <strong>Plus 40€</strong> (Art. 47) o elegir motivo de licencia (L).</li>
+      <li><strong>Personalización en Configuración:</strong> añade <strong>festivos locales</strong> por año, tus propios <strong>motivos de licencias</strong>, opciones de <strong>Disfrutar / Pagar</strong> y tu mensaje personal sobre el calendario.</li>
       <li><strong>PDF A4 y copia:</strong> usa <strong>PDF Mes (A4)</strong> o <strong>PDF Año (A4)</strong> para guardar o enviar por WhatsApp, y <em>Exportar JSON</em> como copia de seguridad.</li>
     </ul>
   </section>
@@ -68,27 +78,27 @@ li{margin-bottom:4px;font-size:14px}
 const LINES = [
   {t:"title", s:"MANUAL DE USO · CUADRANTES EN ATLANTIC COPPER"},
   {t:"sub", s:"VIII Convenio Colectivo | https://jcprltac-stack.github.io/Cuadrante/"},
-  {t:"h", s:"1. INSTALACIÓN EN ANDROID E IPHONE"},
+  {t:"h", s:"1. SEGURIDAD Y PRIVACIDAD (100% SEGURA)"},
+  {t:"p", s:"• Tus datos nunca salen de tu teléfono: tus turnos, vacaciones, extras y notas se guardan solo en la memoria local de tu móvil. Nadie (ni compañeros ni el autor del enlace) puede ver lo que anotas."},
+  {t:"p", s:"• Sin acceso a tu móvil: se ejecuta aislada en Safari o Chrome. No puede ver fotos, contactos, WhatsApp, ubicación, cámara ni apps bancarias."},
+  {t:"p", s:"• Sin servidores externos ni rastreadores: no envía información a internet, no tiene publicidad y una vez abierta funciona sin conexión."},
+  {t:"h", s:"2. INSTALACIÓN EN ANDROID E IPHONE"},
   {t:"p", s:"• Android (Google Chrome): abre el enlace -> menú 3 puntos (arriba derecha) -> 'Instalar aplicación' o 'Añadir a pantalla de inicio'."},
   {t:"p", s:"• iPhone / iOS (Safari): abre el enlace en Safari (no desde WhatsApp) -> botón Compartir abajo -> 'Añadir a pantalla de inicio' -> Añadir."},
-  {t:"h", s:"2. CAMBIO DE LETRA AL CAMBIAR DE AÑO (CONTINUIDAD 31 DIC -> 1 ENE)"},
-  {t:"p", s:"Los calendarios de cada letra son fijos todos los años. Al terminar el 31 de diciembre pasas a la letra cuyo 1 de enero sigue tu turno sin cortes (al cambiar el año arriba, la app salta sola a tu nueva letra):"},
-  {t:"p", s:"   · Letra D (acaba en D4 último descanso)  ->  pasa a Letra C (empieza en M1 primera mañana)"},
-  {t:"p", s:"   · Letra C (acaba en N2 segunda noche)    ->  pasa a Letra E (empieza en D1 primer descanso)"},
-  {t:"p", s:"   · Letra E (acaba en M2 segunda mañana)   ->  pasa a Letra A (empieza en T1 primera tarde)"},
-  {t:"p", s:"   · Letra A (acaba en D2 segundo descanso) ->  pasa a Letra B (empieza en D3 tercer descanso)"},
-  {t:"p", s:"   · Letra B (acaba en T2 segunda tarde)    ->  pasa a Letra D (empieza en N1 primera noche)"},
-  {t:"h", s:"3. PERFILES, JORNADA Y AJUSTES (AJ)"},
+  {t:"h", s:"3. CAMBIO DE LETRA AL CAMBIAR DE AÑO (CONTINUIDAD 31 DIC -> 1 ENE)"},
+  {t:"p", s:"Los calendarios de cada letra son fijos todos los años. Al cambiar el año arriba, la app salta sola a la letra que enlaza tu turno sin cortes:"},
+  {t:"p", s:"   · D (acaba D4) -> C (M1)  |  C (acaba N2) -> E (D1)  |  E (acaba M2) -> A (T1)  |  A (acaba D2) -> B (D3)  |  B (acaba T2) -> D (N1)"},
+  {t:"h", s:"4. PERFILES, JORNADA Y AJUSTES (AJ)"},
   {t:"p", s:"• Perfiles arriba: Letras A, B, C, D, E (6-4 a 8h 10m), Ordinaria 8h y Comedor (con horario intensivo oficial)."},
   {t:"p", s:"• Objetivo 6-4: 209 jornadas (1706h 50m), dejando el resto hasta 1.712,25 h para reconocimientos médicos (Art. 25.6)."},
-  {t:"p", s:"• Los días de ajuste (AJ) se calculan solos según la letra (A:4 | B:5 | C:7 | D:2 | E:2). Al marcar AJ se descuenta de tu Jornada Real."},
-  {t:"h", s:"4. VACACIONES (25), CAMBIOS, EXTRAS Y PERMISOS"},
-  {t:"p", s:"• 12 V mensuales (6T-3D-1V) repartidas en D4. Bloque 6V: tócalo y pulsa un día de trabajo para marcar 6V con 4D+4D (= 13 contables)."},
-  {t:"p", s:"• Cambio / Extra: toca cualquier día para cambio de turno, venir en descanso (+1 j.), horas extras (a pagar o disfrutar), Plus 40 EUR (Art. 47) o motivo de licencia (L)."},
+  {t:"p", s:"• Días de ajuste (AJ) automáticos según letra (A:4 | B:5 | C:7 | D:2 | E:2). Cada AJ marcado se descuenta de tu Jornada Real."},
+  {t:"h", s:"5. VACACIONES (25), CAMBIOS, EXTRAS Y PERMISOS"},
+  {t:"p", s:"• 12 V mensuales (6T-3D-1V) repartidas en D4. Bloque 6V: tócalo y pulsa un día de trabajo para marcar 6V entre 4D+4D (= 13 contables)."},
+  {t:"p", s:"• Cambio / Extra (debajo del calendario): toca cualquier día para cambio de turno, venir en descanso (+1 j.), horas extras (a pagar o disfrutar), Plus 40 EUR (Art. 47) o motivo de licencia (L)."},
   {t:"p", s:"• Bolsa de días (BD, 2 d./año, a devolver en D) y Formación 16h (DF, 2 d./año)."},
-  {t:"h", s:"5. CONFIGURACIÓN PERSONALIZADA, PDF Y COPIA"},
-  {t:"p", s:"• En Configuración puedes añadir festivos locales de cualquier año, motivos de licencia y opciones personalizadas de Disfrutar o Pagar."},
-  {t:"p", s:"• Exporta tu calendario con 'PDF Mes (A4)' o 'PDF Año (A4)' y haz copia de seguridad en 'Exportar JSON'."}
+  {t:"h", s:"6. PERSONALIZACIÓN, PDF A4 Y COPIA DE SEGURIDAD"},
+  {t:"p", s:"• En Configuración puedes añadir festivos locales de cualquier año, motivos de licencia, opciones de Disfrutar o Pagar y tu mensaje personal."},
+  {t:"p", s:"• Exporta con 'PDF Mes (A4)' o 'PDF Año (A4)' y guarda una copia de tus datos con 'Exportar JSON'."}
 ];
 
 function wrap(ctx, text, x, y, maxW, lh) {
@@ -120,16 +130,16 @@ function buildPdf(cv) {
 document.getElementById("dlPdf").onclick = () => {
   const CW = 1240, CH = 1754, cv = document.createElement("canvas"); cv.width = CW; cv.height = CH;
   const ctx = cv.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, CW, CH);
-  ctx.fillStyle = "#173d56"; ctx.fillRect(40, 36, CW - 80, 96);
-  let y = 80;
+  ctx.fillStyle = "#173d56"; ctx.fillRect(40, 32, CW - 80, 92);
+  let y = 74;
   LINES.forEach(item => {
-    if (item.t === "title") { ctx.fillStyle = "#ffffff"; ctx.font = "bold 28px sans-serif"; ctx.fillText(item.s, 60, y); y += 34; }
-    else if (item.t === "sub") { ctx.fillStyle = "#dbeafe"; ctx.font = "18px sans-serif"; ctx.fillText(item.s, 60, y); y += 46; }
-    else if (item.t === "h") { y += 12; ctx.fillStyle = "#173d56"; ctx.font = "bold 21px sans-serif"; ctx.fillText(item.s, 44, y); ctx.fillRect(44, y + 6, CW - 88, 2); y += 30; }
-    else { ctx.fillStyle = "#183449"; ctx.font = "17px sans-serif"; y = wrap(ctx, item.s, 48, y, CW - 96, 23); }
+    if (item.t === "title") { ctx.fillStyle = "#ffffff"; ctx.font = "bold 27px sans-serif"; ctx.fillText(item.s, 60, y); y += 32; }
+    else if (item.t === "sub") { ctx.fillStyle = "#dbeafe"; ctx.font = "17px sans-serif"; ctx.fillText(item.s, 60, y); y += 44; }
+    else if (item.t === "h") { y += 10; ctx.fillStyle = "#173d56"; ctx.font = "bold 20px sans-serif"; ctx.fillText(item.s, 44, y); ctx.fillRect(44, y + 6, CW - 88, 2); y += 28; }
+    else { ctx.fillStyle = "#183449"; ctx.font = "16px sans-serif"; y = wrap(ctx, item.s, 48, y, CW - 96, 22); }
   });
   ctx.fillStyle = "#64748b"; ctx.font = "14px sans-serif";
-  ctx.fillText("Documento personal orientativo. No sustituye cuadrante ni registro oficial.", 44, CH - 26);
+  ctx.fillText("Documento personal orientativo. No sustituye cuadrante ni registro oficial.", 44, CH - 24);
   const fname = "Manual-Cuadrantes-Atlantic-Copper.pdf", blob = buildPdf(cv), file = new File([blob], fname, { type: "application/pdf" });
   if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: fname }).catch(() => {});
   else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; a.click(); }
