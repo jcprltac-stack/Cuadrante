@@ -10,10 +10,9 @@
 <style>
 :root{--bg:#f1f5f9;--card:#fff;--pri:#173d56;--acc:#176486;--txt:#183449;--mut:#64748b}
 *{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:var(--bg);color:var(--txt);padding-bottom:24px}
+body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:var(--bg);color:var(--txt);padding-bottom:22px}
 header{background:var(--pri);color:#fff;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-header h1{margin:0;font-size:1.08rem}
-.sub{font-size:.78rem;opacity:.9;margin-top:2px}
+header h1{margin:0;font-size:1.08rem}.sub{font-size:.78rem;opacity:.9;margin-top:2px}
 .ysel{background:#0f2c40;color:#fff;border:1px solid #3b6987;font-weight:800;font-size:15px;padding:6px 10px;border-radius:8px}
 main{padding:10px;max-width:1100px;margin:auto}
 .card{background:var(--card);padding:11px;margin-bottom:10px;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
@@ -21,12 +20,10 @@ main{padding:10px;max-width:1100px;margin:auto}
 .lbar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 @media(max-width:600px){.lbar{grid-template-columns:repeat(4,1fr)}}
 .lbtn{padding:6px 3px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:var(--txt);font-weight:800;font-size:12px;cursor:pointer}
-.lbtn small{display:block;font-size:9px;font-weight:600;opacity:.8}
-.lbtn.act{background:var(--pri);color:#fff;border-color:var(--pri)}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px}
+.lbtn small{display:block;font-size:9px;font-weight:600;opacity:.8}.lbtn.act{background:var(--pri);color:#fff;border-color:var(--pri)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
 .met{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px;text-align:center}
-.met small{display:block;font-size:10.5px;color:var(--mut)}
-.met strong{font-size:13px}
+.met small{display:block;font-size:10.5px;color:var(--mut)}.met strong{font-size:13px}
 .pos strong{color:#15803d}.neg strong{color:#b91c1c}.warn strong{color:#b45309}
 .vbox{margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:12px}
 .cont{margin-top:6px;padding:6px 8px;border-radius:8px;background:#e0f2fe;color:#0c4a6e;font-size:12px;font-weight:600}
@@ -37,9 +34,7 @@ main{padding:10px;max-width:1100px;margin:auto}
 .bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
 select,input,button{padding:8px 9px;border-radius:8px;font-size:14px;border:1px solid #cbd5e1}
 button{background:var(--acc);color:#fff;border:none;font-weight:600;cursor:pointer}
-button.sec{background:#e2e8f0;color:var(--txt)}
-button.acttab{background:var(--pri);color:#fff}
-button.pdf{background:#0f766e}
+button.sec{background:#e2e8f0;color:var(--txt)}button.acttab{background:var(--pri);color:#fff}button.pdf{background:#0f766e}
 .tools-wrap{margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0}
 .brushes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:7px}
 @media(max-width:440px){.brushes{grid-template-columns:repeat(3,1fr)}}
@@ -48,47 +43,32 @@ button.pdf{background:#0f766e}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .wk{text-align:center;font-size:11px;font-weight:700;color:var(--mut)}
 .day{min-height:50px;padding:3px 2px;border-radius:6px;border:1px solid rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;position:relative;color:var(--txt)}
-.day .cd{font-size:11px;font-weight:800}
-.day .tag{font-size:8.5px;font-weight:800;padding:1px 3px;border-radius:4px;background:#fef08a;color:#854d0e;line-height:1.1}
-.day.hol{border:2px solid #dc2626}
-.day .dot{width:6px;height:6px;background:#0f172a;border-radius:50%;position:absolute;top:3px;right:3px}
-.s-M,.s-O{background:#dbeafe}.s-T,.s-I{background:#fef3c7}.s-N{background:#e0e7ff}
-.s-D{background:#f1f5f9;color:#475569}.s-F{background:#fee2e2;color:#991b1b}
+.day .cd{font-size:11px;font-weight:800}.day .tag{font-size:8.5px;font-weight:800;padding:1px 3px;border-radius:4px;background:#fef08a;color:#854d0e;line-height:1.1}
+.day.hol{border:2px solid #dc2626}.day .dot{width:6px;height:6px;background:#0f172a;border-radius:50%;position:absolute;top:3px;right:3px}
+.s-M,.s-O{background:#dbeafe}.s-T,.s-I{background:#fef3c7}.s-N{background:#e0e7ff}.s-D{background:#f1f5f9;color:#475569}.s-F{background:#fee2e2;color:#991b1b}
 .s-V{background:#dcfce7;color:#166534}.s-AJ{background:#fce7f3;color:#9d174d}.s-L{background:#fae8ff;color:#86198f}
-.s-BD{background:#cffafe;color:#155e75}.s-DF{background:#e0f2fe;color:#075985}
-.s-tool{background:#e2e8f0}.s-vblk{background:#bbf7d0;color:#14532d}.s-chg{background:#fde68a;color:#78350f}
+.s-BD{background:#cffafe;color:#155e75}.s-DF{background:#e0f2fe;color:#075985}.s-tool{background:#e2e8f0}.s-vblk{background:#bbf7d0;color:#14532d}.s-chg{background:#fde68a;color:#78350f}
 .ygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:11px}
-.mini h3{margin:0 0 4px;font-size:14px}
-.mini .day{min-height:35px;font-size:10px}.mini .day .cd{font-size:9px}.mini .day .tag{font-size:8px}
+.mini h3{margin:0 0 4px;font-size:14px}.mini .day{min-height:35px;font-size:10px}.mini .day .cd{font-size:9px}.mini .day .tag{font-size:8px}
 details summary{cursor:pointer;font-weight:700;padding:3px 0}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px;margin-top:7px}
-.fld label{display:block;font-size:11.5px;color:var(--mut);margin-bottom:2px}
-.fld input,.fld select{width:100%}
+.fld label{display:block;font-size:11.5px;color:var(--mut);margin-bottom:2px}.fld input,.fld select{width:100%}
 .hint{font-size:12px;color:#0369a1;margin:0;font-weight:600;min-height:15px}
 .dpanel{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin-bottom:9px}
 .badge{display:inline-block;background:#fef08a;color:#854d0e;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;margin-top:6px}
-.subsec{margin-top:12px;padding-top:9px;border-top:1px solid #e2e8f0}
-.subsec h4{margin:0 0 6px;font-size:13px;color:var(--pri)}
-.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
-.chip{display:inline-flex;align-items:center;gap:4px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:15px;padding:3px 8px;font-size:11.5px}
+.subsec{margin-top:12px;padding-top:9px;border-top:1px solid #e2e8f0}.subsec h4{margin:0 0 6px;font-size:13px;color:var(--pri)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.chip{display:inline-flex;align-items:center;gap:4px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:15px;padding:3px 8px;font-size:11.5px}
 .chip button{background:none;color:#dc2626;padding:0 2px;font-size:14px;line-height:1}
-.guide{font-size:12px;line-height:1.45;margin-top:6px}
-.guide ul{margin:4px 0 6px 16px;padding:0}
+.guide{font-size:12px;line-height:1.45;margin-top:6px}.guide ul{margin:4px 0 6px 16px;padding:0}
 </style>
 </head>
 <body>
 <header>
-  <div>
-    <h1 id="hdrTit">Cuadrantes en Atlantic Copper</h1>
-    <div class="sub" id="hdrSub"></div>
-  </div>
+  <div><h1 id="hdrTit">Cuadrantes en Atlantic Copper</h1><div class="sub" id="hdrSub"></div></div>
   <select id="ySel" class="ysel" aria-label="Año"></select>
 </header>
 <main>
-  <section class="card">
-    <div class="lbar" id="lbar"></div>
-  </section>
-
+  <section class="card"><div class="lbar" id="lbar"></div></section>
   <section class="card">
     <h2 class="cal-title" id="calMsgView">Tu calendario anual</h2>
     <div class="bar">
@@ -98,27 +78,24 @@ details summary{cursor:pointer;font-weight:700;padding:3px 0}
       <button type="button" id="pMon" class="pdf">PDF Mes (A4)</button>
       <button type="button" id="pYear" class="pdf">PDF Año (A4)</button>
     </div>
-
     <div id="cal"></div>
-
     <div class="tools-wrap">
       <div id="dpanel" class="dpanel" style="display:none">
         <strong id="dTitle" style="display:block"></strong>
         <small id="dBase" style="color:var(--mut);display:block;margin-bottom:5px"></small>
         <div class="fgrid">
-          <div class="fld"><label>Turno realizado</label><select id="dShift"><option value="BASE">Turno base</option><option value="M">M · Mañana</option><option value="T">T · Tarde</option><option value="N">N · Noche</option><option value="O">O · Ordinaria</option><option value="I">I · Intensiva (6,5h)</option><option value="D">D · Descanso</option><option value="V">V · Vacaciones</option><option value="AJ">AJ · Ajuste</option><option value="BD">BD · Bolsa (Art.38)</option><option value="DF">DF · Form. 16h (Art.17)</option><option value="L">L · Licencia</option></select></div>
+          <div class="fld"><label>Turno realizado</label><select id="dShift"><option value="BASE">Turno base</option><option value="M">M · Mañana</option><option value="T">T · Tarde</option><option value="N">N · Noche</option><option value="O">O · Ordinaria</option><option value="I">I · Intensiva (6,5h)</option><option value="D">D · Descanso</option><option value="V">V · Vacaciones</option><option value="AJ">AJ · Ajuste</option><option value="BD">BD · Bolsa (se debe)</option><option value="DF">DF · Form. 16h (se debe)</option><option value="L">L · Licencia</option></select></div>
+          <div class="fld" id="dRestBox" style="display:none"><label>Si trabajas en descanso</label><select id="dRestType"><option value="extra">Extra en descanso (+Desc)</option><option value="devBD">Devolución Bolsa (BD)</option><option value="devDF">Devolución Formación (DF)</option></select></div>
           <div class="fld"><label>Motivo licencia (L)</label><select id="dLicR"></select></div>
-          <div class="fld"><label>Extras (horas)</label><input type="number" id="dExH" min="0" max="24" value="0"></div>
-          <div class="fld"><label>Extras (min)</label><input type="number" id="dExM" min="0" max="59" value="0"></div>
-          <div class="fld"><label>Disfrutar / Pagar</label><select id="dExMode"></select></div>
+          <div class="fld"><label>Extras / Horas fuera (h)</label><input type="number" id="dExH" min="0" max="24" value="0"></div>
+          <div class="fld"><label>Extras / Horas fuera (min)</label><input type="number" id="dExM" min="0" max="59" value="0"></div>
+          <div class="fld"><label>Disfrutar / Pagar / Devolver</label><select id="dExMode"></select></div>
           <div class="fld"><label>Cambio s/preaviso</label><select id="dPlus40"><option value="0">No</option><option value="1">Sí (+40€ Art.47)</option></select></div>
           <div class="fld" style="grid-column:1/-1"><label>Nota / Cambio</label><input type="text" id="dNote" placeholder="Ej: Cambio con Juan, devuelvo bolsa..."></div>
         </div>
-        <div id="rWarn" class="badge" style="display:none">Venir en descanso/festivo: suma +1 jornada extra al total.</div>
+        <div id="rWarn" class="badge" style="display:none"></div>
         <div class="bar" style="margin-top:9px;margin-bottom:0">
-          <button type="button" id="dSave">Guardar</button>
-          <button type="button" id="dClear" class="sec">Limpiar</button>
-          <button type="button" id="dClose" class="sec">Cerrar</button>
+          <button type="button" id="dSave">Guardar</button><button type="button" id="dClear" class="sec">Limpiar</button><button type="button" id="dClose" class="sec">Cerrar</button>
         </div>
       </div>
       <div class="brushes" id="brushes"></div>
@@ -126,52 +103,29 @@ details summary{cursor:pointer;font-weight:700;padding:3px 0}
     </div>
   </section>
 
-  <section class="card">
-    <div class="sgrid" id="sgrid"></div>
-    <div class="vbox" id="vbox"></div>
-  </section>
+  <section class="card"><div class="sgrid" id="sgrid"></div><div class="vbox" id="vbox"></div></section>
 
   <section class="card">
     <details>
       <summary>Configuración: años, festivos locales, motivos y copia</summary>
       <div class="fgrid">
         <div class="fld" style="grid-column:1/-1"><label>Mensaje personalizado (sobre el calendario)</label><input type="text" id="cMsg" placeholder="Tu calendario anual"></div>
-        <div class="fld"><label>Alias (perfil actual)</label><input type="text" id="cAlias"></div>
+        <div class="fld"><label>Alias (perfil)</label><input type="text" id="cAlias"></div>
         <div class="fld"><label>Inicio 1 ene (esta letra)</label><select id="cOff"><option value="0">1: M1</option><option value="1">2: M2</option><option value="2">3: T1</option><option value="3">4: T2</option><option value="4">5: N1</option><option value="5">6: N2</option><option value="6">7: D1</option><option value="7">8: D2</option><option value="8">9: D3</option><option value="9">10: D4</option></select></div>
-        <div class="fld"><label>Al cambiar de año (A–E)</label><select id="cAutoSwitch"><option value="1">Saltar a nueva letra (D→C→E→A→B)</option><option value="0">Mantener misma letra</option></select></div>
-        <div class="fld"><label>Ajuste Feb→Mar</label><select id="cFebJump"><option value="1">Sí (+1 paso, Convenio)</option><option value="0">No (6-4 puro)</option></select></div>
+        <div class="fld"><label>Al cambiar año (A–E)</label><select id="cAutoSwitch"><option value="1">Saltar letra (D→C→E→A→B)</option><option value="0">Mantener letra</option></select></div>
+        <div class="fld"><label>Ajuste Feb→Mar</label><select id="cFebJump"><option value="1">Sí (+1, Convenio)</option><option value="0">No (6-4 puro)</option></select></div>
         <div class="fld"><label>Jornada A–E (min)</label><input type="number" id="cMin" min="60" max="1440"></div>
         <div class="fld"><label>Objetivo A–E (h)</label><input type="number" id="cTH" min="0"></div>
         <div class="fld"><label>Objetivo A–E (min)</label><input type="number" id="cTM" min="0" max="59"></div>
         <div class="fld"><label>Cómputo V (A–E)</label><select id="cVacH"><option value="0">No suman</option><option value="1">Suman 8h 10m</option></select></div>
       </div>
       <div class="bar" style="margin-top:9px">
-        <button type="button" id="cSave">Guardar ajustes</button>
-        <button type="button" id="b12V" class="sec">Repartir 12 V</button>
-        <button type="button" id="b209" class="sec">209 j. (1706h50)</button>
-        <button type="button" id="b1712" class="sec">1712h 15m</button>
+        <button type="button" id="cSave">Guardar</button><button type="button" id="b12V" class="sec">Repartir 12 V</button><button type="button" id="b209" class="sec">209 j. (1706h50)</button><button type="button" id="b1712" class="sec">1712h 15m</button>
       </div>
-      <div class="subsec">
-        <h4 id="holTit">Festivos oficiales y locales</h4>
-        <div class="bar"><input type="date" id="hDate"><input type="text" id="hName" placeholder="Ej: Fiestas locales" style="flex:1;min-width:130px"><button type="button" id="hAdd">Añadir</button></div>
-        <div class="chips" id="holChips"></div>
-      </div>
-      <div class="subsec">
-        <h4>Motivos de Licencias (L)</h4>
-        <div class="bar"><input type="text" id="lrName" placeholder="Ej: Asuntos propios..." style="flex:1;min-width:150px"><button type="button" id="lrAdd">Añadir</button></div>
-        <div class="chips" id="lrChips"></div>
-      </div>
-      <div class="subsec">
-        <h4>Opciones Disfrutar o Pagar</h4>
-        <div class="bar"><input type="text" id="pmName" placeholder="Ej: Día libre..." style="flex:1;min-width:130px"><select id="pmKind"><option value="pay">Pagar nómina</option><option value="rest">Disfrutar (×1,5)</option><option value="rest1">Disfrutar (1:1)</option></select><button type="button" id="pmAdd">Añadir</button></div>
-        <div class="chips" id="pmChips"></div>
-      </div>
-      <div class="subsec bar" style="margin-bottom:0">
-        <button type="button" id="bExp" class="sec">Exportar JSON</button>
-        <button type="button" id="bImp" class="sec">Importar JSON</button>
-        <input type="file" id="fImp" accept=".json" style="display:none">
-        <button type="button" id="bRst" class="sec">Borrar año</button>
-      </div>
+      <div class="subsec"><h4 id="holTit">Festivos oficiales y locales</h4><div class="bar"><input type="date" id="hDate"><input type="text" id="hName" placeholder="Ej: Fiestas locales" style="flex:1;min-width:130px"><button type="button" id="hAdd">Añadir</button></div><div class="chips" id="holChips"></div></div>
+      <div class="subsec"><h4>Motivos de Licencias (L)</h4><div class="bar"><input type="text" id="lrName" placeholder="Ej: Asuntos propios..." style="flex:1;min-width:150px"><button type="button" id="lrAdd">Añadir</button></div><div class="chips" id="lrChips"></div></div>
+      <div class="subsec"><h4>Opciones Disfrutar, Pagar o Devolver</h4><div class="bar"><input type="text" id="pmName" placeholder="Ej: Día libre..." style="flex:1;min-width:130px"><select id="pmKind"><option value="pay">Pagar nómina</option><option value="rest">Disfrutar (×1,5)</option><option value="rest1">Disfrutar (1:1)</option><option value="devol">Devolver BD/DF</option></select><button type="button" id="pmAdd">Añadir</button></div><div class="chips" id="pmChips"></div></div>
+      <div class="subsec bar" style="margin-bottom:0"><button type="button" id="bExp" class="sec">Exportar JSON</button><button type="button" id="bImp" class="sec">Importar JSON</button><input type="file" id="fImp" accept=".json" style="display:none"><button type="button" id="bRst" class="sec">Borrar año</button></div>
     </details>
   </section>
 
@@ -180,11 +134,11 @@ details summary{cursor:pointer;font-weight:700;padding:3px 0}
       <summary>Guía rápida del VIII Convenio y Cambio de Letra anual</summary>
       <div class="guide">
         <ul>
-          <li><strong>Cambio de letra cada 1 de enero (ciclos fijos):</strong> las letras mantienen siempre su mismo calendario (<code>C:M1 · E:D1 · A:T1 · B:D3 · D:N1</code>). Para continuar tu turno sin cortes el 1 de enero pasas a la siguiente letra: <strong>D</strong> (acaba D4) → <strong>C</strong> (empieza M1) → <strong>E</strong> (D1) → <strong>A</strong> (T1) → <strong>B</strong> (D3) → <strong>D</strong> (N1). Al cambiar el año arriba, la app salta sola a tu nueva letra.</li>
-          <li><strong>Jornada:</strong> 1.712,25 h/año. Turnos 6-4 (8h 10m): 209 j. + 5h 25m muestras/reconocimiento médico (Art. 25.6).</li>
+          <li><strong>Cambio de letra (1 ene):</strong> los ciclos son fijos (<code>C:M1 · E:D1 · A:T1 · B:D3 · D:N1</code>). Para seguir sin cortes: <strong>D</strong> (D4) → <strong>C</strong> (M1) → <strong>E</strong> (D1) → <strong>A</strong> (T1) → <strong>B</strong> (D3) → <strong>D</strong> (N1).</li>
+          <li><strong>Jornada:</strong> 1.712,25 h/año. En 6-4 (8h 10m): 209 j. + 5h 25m muestras/reconocimiento médico (Art. 25.6).</li>
           <li><strong>Vacaciones (25):</strong> 12 V (6T-3D-1V) + bloque 4D+6V+4D (= 13 contables).</li>
-          <li><strong>Bolsa (Art. 38):</strong> 2 d./año (a devolver en D). <strong>Form. 16h (Art. 17):</strong> 2 d. o 165%. <strong>Extras (Art. 32):</strong> 175% o ×1,5 descanso.</li>
-          <li><strong>Pluses:</strong> cambio s/preaviso 40€ (Art. 47); bocadillo 15,72€/d; Navidad (Art. 52) 24/31 dic T/N y 25 dic/1 ene M.</li>
+          <li><strong>Bolsa (BD · Art. 38) y Formación (DF · Art. 17):</strong> lo que se libra se debe y la jornada (209 j.) sigue pendiente hasta devolverlo trabajando en descanso o con horas de devolución.</li>
+          <li><strong>Extras (Art. 32):</strong> 175% o ×1,5. <strong>Pluses:</strong> cambio s/preaviso 40€ (Art. 47); bocadillo 15,72€/d; Navidad (Art. 52) 24/31 dic T/N y 25 dic/1 ene M.</li>
         </ul>
       </div>
     </details>
@@ -195,11 +149,11 @@ const CYCLE=["M","M","T","T","N","N","D","D","D","D"],WORK=new Set(["M","T","N",
 CNAME=["M1","M2","T1","T2","N1","N2","D1","D2","D3","D4"],MODES=["A","B","C","D","E","ORD","COM"],
 MSHORT=["E","F","M","A","M","J","J","A","S","O","N","D"],
 MONTHS=["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"],
-KEY="cuadrante-ac-v11",OLD_KEY="cuadrante-2027-ac-v10",
+KEY="cuadrante-ac-v11",
 COLORS={M:"#dbeafe",O:"#dbeafe",T:"#fef3c7",I:"#fef3c7",N:"#e0e7ff",D:"#f1f5f9",F:"#fee2e2",V:"#dcfce7",AJ:"#fce7f3",L:"#fae8ff",BD:"#cffafe",DF:"#e0f2fe"},
 HOLS_2027={"2027-01-01":"Año Nuevo","2027-01-06":"Reyes","2027-03-01":"Día Andalucía","2027-03-25":"Jueves Santo","2027-03-26":"Viernes Santo","2027-05-01":"Trabajo","2027-08-03":"Colombinas","2027-08-16":"Asunción","2027-09-08":"Cinta","2027-10-12":"Fiesta Nacional","2027-11-01":"Todos los Santos","2027-12-04":"Santa Bárbara","2027-12-06":"Constitución","2027-12-08":"Inmaculada","2027-12-25":"Navidad"},
 DEF_LIC=["Matrimonio (15 nat.)","Fallecimiento (3-5 d.)","Hospitalización / Reposo (5 lab.)","Fuerza mayor (4 d./horas)","Consulta médica SS","Consulta fuera prov. (1/año)","Traslado domicilio (1 lab.)","Sedación ambulatoria (1 lab.)"],
-DEF_PAY=[{id:"pay",lbl:"Cobrar 175% (Nómina)",kind:"pay"},{id:"rest",lbl:"Disfrutar descanso (×1,5)",kind:"rest"},{id:"rest1",lbl:"Disfrutar descanso (1:1)",kind:"rest1"}];
+DEF_PAY=[{id:"pay",lbl:"Cobrar 175% (Nómina)",kind:"pay"},{id:"rest",lbl:"Disfrutar descanso (×1,5)",kind:"rest"},{id:"rest1",lbl:"Disfrutar descanso (1:1)",kind:"rest1"},{id:"devol",lbl:"Devolución Form./Bolsa (suma jornada)",kind:"devol"}];
 
 const $=id=>document.getElementById(id),did=(y,m,d)=>`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`,
 isLeap=y=>(y%4===0&&y%100!==0)||y%400===0,
@@ -247,18 +201,15 @@ function put12V(l,lt,yr){
 }
 function defL(lt){
   const off={A:2,B:8,C:0,D:4,E:6,ORD:0,COM:0},al={A:"Letra A",B:"Letra B",C:"Letra C",D:"Letra D",E:"Letra E",ORD:"Ordinaria 8h",COM:"Comedor"};
-  return{alias:al[lt],startOffset:off[lt],overrides:{},notes:{},extras:{},plus40:{},licReasons:{},inited:{}};
+  return{alias:al[lt],startOffset:off[lt],overrides:{},notes:{},extras:{},plus40:{},licReasons:{},restTypes:{},inited:{}};
 }
 
 let state={year:2027,active:"C",g:{calMsg:"Tu calendario anual",shiftMins:490,targetMins:209*490,vacH:0,febJump:1,autoSwitchYear:1,licReasons:[...DEF_LIC],payModes:DEF_PAY.map(x=>({...x}))},holsByYear:{2027:{...HOLS_2027}},letters:Object.fromEntries(MODES.map(m=>[m,defL(m)]))};
-try{
-  const s=JSON.parse(localStorage.getItem(KEY));
-  if(s&&s.letters)state={...state,...s,g:{...state.g,...(s.g||{})},letters:{...state.letters,...s.letters},holsByYear:{...state.holsByYear,...(s.holsByYear||{})}};
-  else{const old=JSON.parse(localStorage.getItem(OLD_KEY));if(old&&old.letters){MODES.forEach(m=>{if(old.letters[m])state.letters[m]={...defL(m),...old.letters[m],inited:{2027:true}}});if(old.active)state.active=old.active;if(old.g)state.g={...state.g,...old.g}}}
-}catch{}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.letters)state={...state,...s,g:{...state.g,...(s.g||{})},letters:{...state.letters,...s.letters},holsByYear:{...state.holsByYear,...(s.holsByYear||{})}}}catch{}
+if(!state.g.payModes.some(p=>p.kind==="devol"))state.g.payModes.push({id:"devol",lbl:"Devolución Form./Bolsa (suma jornada)",kind:"devol"});
 function ensureYearInited(lt,yr){const l=state.letters[lt];if(!l.inited)l.inited={};if(!l.inited[yr]){put12V(l,lt,yr);l.inited[yr]=true}}
 MODES.forEach(m=>ensureYearInited(m,state.year));
-const cur=()=>{const l=state.letters[state.active];["extras","notes","overrides","plus40","licReasons","inited"].forEach(k=>{if(!l[k])l[k]={}});return l};
+const cur=()=>{const l=state.letters[state.active];["extras","notes","overrides","plus40","licReasons","restTypes","inited"].forEach(k=>{if(!l[k])l[k]={}});return l};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}};
 const shiftOf=(lt,id,yr,m,d)=>state.letters[lt].overrides[id]||baseOf(lt,yr,m,d,state.letters[lt].startOffset);
 const findPayMode=id=>state.g.payModes.find(p=>p.id===id)||state.g.payModes[0]||{id:"pay",lbl:"Cobrar 175%",kind:"pay"};
@@ -266,12 +217,12 @@ const getEx=v=>typeof v==="number"?{mins:v,mode:"pay"}:(v&&v.mins?{mins:Number(v
 
 let tool="DETAIL",vmode="month",ed=null;
 const TOOLS=[
-  {id:"DETAIL",lbl:"Cambio / Extra",cls:"s-chg",h:"Toca un día para cambio (+40€), venir en descanso, extras, licencia o disfrutar/pagar."},
+  {id:"DETAIL",lbl:"Cambio / Extra",cls:"s-chg",h:"Toca un día para cambio (+40€), devolver BD/DF, extras, licencia o disfrutar/pagar."},
   {id:"AJ",lbl:"AJ · Ajuste",cls:"s-AJ",h:"Toca un día de trabajo para descontar 1 AJ."},
   {id:"VBLOCK",lbl:"Bloque 6V",cls:"s-vblk",h:"(A–E) Toca día de trabajo para marcar 6V con 4D+4D (= 13 cont.)."},
   {id:"V",lbl:"V · Vacaciones",cls:"s-V",h:"En A–E toca D4; en Ord./Comedor toca laborable."},
-  {id:"BD",lbl:"BD · Bolsa (2)",cls:"s-BD",h:"Bolsa 2 d./año (Art.38, devolver en D)."},
-  {id:"DF",lbl:"DF · Form. (2)",cls:"s-DF",h:"Formación 16h (Art.17)."},
+  {id:"BD",lbl:"BD · Bolsa (2)",cls:"s-BD",h:"Bolsa 2 d./año: se libra pero queda pendiente de devolver trabajando."},
+  {id:"DF",lbl:"DF · Form. (2)",cls:"s-DF",h:"Formación 16h: se libra pero queda pendiente de devolver trabajando."},
   {id:"L",lbl:"L · Licencia",cls:"s-L",h:"Licencia retribuida."},
   {id:"M",lbl:"M · Mañana",cls:"s-M",h:"Poner Mañana."},{id:"T",lbl:"T · Tarde",cls:"s-T",h:"Poner Tarde."},
   {id:"N",lbl:"N · Noche",cls:"s-N",h:"Poner Noche."},{id:"D",lbl:"D · Descanso",cls:"s-D",h:"Poner Descanso."},
@@ -283,8 +234,8 @@ MONTHS.forEach((n,i)=>{const o=document.createElement("option");o.value=i;o.text
 
 function stats(lt,yr=state.year){
   ensureYearInited(lt,yr);
-  const l=state.letters[lt],exs=l.extras||{},p40=l.plus40||{},shM=isSh(lt),tgt=shM?state.g.targetMins:(1712*60+15),ajUnit=shM?state.g.shiftMins:(lt==="ORD"?480:525);
-  let teo=0,hSinAJ=0,real=0,hTurnos=0,restW=0,exPay=0,exRest=0,vD=0,aj=0,bd=0,df=0,lic=0,n40=0,nav=0;
+  const l=state.letters[lt],exs=l.extras||{},p40=l.plus40||{},rt=l.restTypes||{},shM=isSh(lt),tgt=shM?state.g.targetMins:(1712*60+15),ajUnit=shM?state.g.shiftMins:(lt==="ORD"?480:525);
+  let teo=0,hSinAJ=0,real=0,hTurnos=0,restW=0,exPay=0,exRest=0,devolMins=0,vD=0,aj=0,bd=0,df=0,bdDev=0,dfDev=0,lic=0,n40=0,nav=0;
   const vMon=Array(12).fill(0),seq=[];
   for(let m=0;m<12;m++){
     const days=new Date(yr,m+1,0).getDate();
@@ -293,8 +244,9 @@ function stats(lt,yr=state.year){
       if(WORK.has(b))teo++;
       const isR=(b==="D"||b==="F"),mW=WORK.has(a)?minsOf(lt,a,yr,m,d):(shM&&a==="V"&&Number(state.g.vacH)===1?state.g.shiftMins:0);
       if(WORK.has(a)||(shM&&a==="V"&&Number(state.g.vacH)===1)){real++;hTurnos+=mW}
-      if(isR&&WORK.has(a))restW++;
-      const ex=getEx(exs[id]);if(ex.mins>0){const kd=findPayMode(ex.mode).kind;if(kd==="rest")exRest+=ex.mins*1.5;else if(kd==="rest1")exRest+=ex.mins;else exPay+=ex.mins}
+      if(isR&&WORK.has(a)){const rk=rt[id]||"extra";if(rk==="devBD")bdDev++;else if(rk==="devDF")dfDev++;else restW++}
+      const ex=getEx(exs[id]);
+      if(ex.mins>0){const kd=findPayMode(ex.mode).kind;if(kd==="rest")exRest+=ex.mins*1.5;else if(kd==="rest1")exRest+=ex.mins;else if(kd==="devol")devolMins+=ex.mins;else exPay+=ex.mins}
       if(p40[id])n40++;
       if(!isR&&(mW>0||a==="AJ"||a==="DF"||a==="BD"))hSinAJ+=(a==="AJ"||a==="DF"||a==="BD"?minsOf(lt,b,yr,m,d):mW);
       if(a==="V"){vD++;vMon[m]++}if(a==="AJ")aj++;if(a==="BD")bd++;if(a==="DF")df++;if(a==="L")lic++;
@@ -314,8 +266,9 @@ function stats(lt,yr=state.year){
     }
   }
   const sV=vD-b6*6,vC=shM?(sV+b6*13):vD,res6V=(shM&&Number(state.g.vacH)===0&&b6===0)?6*ajUnit:0;
-  const ajTot=Math.max(0,Math.floor((hSinAJ-res6V-tgt)/ajUnit));
-  return{teo,real,restW,exPay,exRest,hTurnos,tgt,diff:(hTurnos-res6V)-tgt,aj,ajTot,ajRes:ajTot-aj,vD,vC,b6,sV,vMon,bd,df,lic,n40,nav,shM,ajUnit,res6V};
+  const ajTot=Math.max(0,Math.floor((hSinAJ-res6V-tgt)/ajUnit)),hTotalReal=hTurnos+devolMins;
+  const bdDebM=Math.max(0,(bd-bdDev)*ajUnit),dfDebM=Math.max(0,(df-dfDev)*ajUnit),remD=Math.max(0,devolMins-dfDebM);
+  return{teo,real,restW,exPay,exRest,devolMins,hTurnos:hTotalReal,tgt,diff:(hTotalReal-res6V)-tgt,aj,ajTot,ajRes:ajTot-aj,vD,vC,b6,sV,vMon,bd,df,bdDebRest:Math.max(0,bdDebM-remD),dfDebRest:Math.max(0,dfDebM-devolMins),lic,n40,nav,shM,ajUnit,res6V};
 }
 
 function nextYearLetterInfo(lt,yr){
@@ -325,12 +278,7 @@ function nextYearLetterInfo(lt,yr){
 }
 function renderLetters(){
   const b=$("lbar");b.replaceChildren();
-  MODES.forEach(lt=>{
-    const st=stats(lt),btn=document.createElement("button");btn.type="button";btn.className=`lbtn ${state.active===lt?"act":""}`;
-    const lbl=lt==="ORD"?"Ord. 8h":lt==="COM"?"Comedor":`Letra ${lt}`;
-    btn.innerHTML=`<span>${lbl}</span><small>${st.teo}j · ${st.ajTot} AJ</small>`;
-    btn.onclick=()=>{state.active=lt;$("dpanel").style.display="none";save();syncCfg();renderAll()};b.appendChild(btn);
-  });
+  MODES.forEach(lt=>{const st=stats(lt),btn=document.createElement("button");btn.type="button";btn.className=`lbtn ${state.active===lt?"act":""}`;const lbl=lt==="ORD"?"Ord. 8h":lt==="COM"?"Comedor":`Letra ${lt}`;btn.innerHTML=`<span>${lbl}</span><small>${st.teo}j · ${st.ajTot} AJ</small>`;btn.onclick=()=>{state.active=lt;$("dpanel").style.display="none";save();syncCfg();renderAll()};b.appendChild(btn)});
 }
 function renderBrushes(){
   const c=$("brushes");c.replaceChildren();
@@ -343,14 +291,23 @@ function renderSummary(){
   $("hdrSub").textContent=`Año ${state.year} · Perfil: ${state.active} · Alias: ${l.alias} · Jornada: ${s.shM?fHM(state.g.shiftMins):(state.active==="ORD"?"8 h":"8,75 h / 6,5 h")}`;
   $("ySel").value=String(state.year);
   const g=$("sgrid");g.replaceChildren();
-  [["Teóricas",`${s.teo} j.`,""],["Real cuadrante",`${s.real} j. (${fHM(s.hTurnos)})`,""],["Objetivo anual",`${tD} j. (${fHM(s.tgt)})`,""],[s.res6V>0?"Dif. (desc. 6V)":"Diferencia Real",fHM(s.diff),s.diff>=0?"pos":"neg"],["AJ / Comp.",`${s.aj}/${s.ajTot} (${s.ajRes} rest.)`,s.ajRes<0?"neg":"pos"],["V contables",`${s.vC} / 25`,s.vC>25?"neg":""],["En descanso/fest.",`${s.restW} d.`,s.restW>0?"warn":""],["Extras a pagar",fHM(s.exPay),s.exPay>0?"warn":""],["Desc. a disfrutar",fHM(s.exRest),s.exRest>0?"pos":""],["Bolsa BD / Form DF",`${s.bd}/2 · ${s.df}/2`,(s.bd>2||s.df>2)?"neg":""],["Plus 40€ / Nav.52",`${s.n40*40}€ · ${s.nav} rel.`,s.n40>0?"pos":""]].forEach(([lb,v,cl])=>{
-    const d=document.createElement("div");d.className=`met ${cl}`;const sm=document.createElement("small");sm.textContent=lb;const st=document.createElement("strong");st.textContent=v;d.append(sm,st);g.appendChild(d);
-  });
+  [
+    ["Teóricas",`${s.teo} j.`,""],
+    ["Real trabajada",`${s.real} j. (${fHM(s.hTurnos)})`,""],
+    ["Objetivo anual",`${tD} j. (${fHM(s.tgt)})`,""],
+    [s.res6V>0?"Dif. (desc. 6V)":"Diferencia Real",fHM(s.diff),s.diff>=0?"pos":"neg"],
+    ["AJ / Comp.",`${s.aj}/${s.ajTot} (${s.ajRes} rest.)`,s.ajRes<0?"neg":"pos"],
+    ["V contables",`${s.vC} / 25`,s.vC>25?"neg":""],
+    ["En descanso extra",`${s.restW} d.`,s.restW>0?"warn":""],
+    ["Bolsa BD",`${s.bd}/2 · ${s.bdDebRest>0?"Debe "+fHM(s.bdDebRest):"al día"}`,s.bd>2||s.bdDebRest>0?"neg":"pos"],
+    ["Formación DF",`${s.df}/2 · ${s.dfDebRest>0?"Debe "+fHM(s.dfDebRest):"al día"}`,s.df>2||s.dfDebRest>0?"neg":"pos"],
+    ["Extras a pagar",fHM(s.exPay),s.exPay>0?"warn":""],
+    ["Desc. a disfrutar",fHM(s.exRest),s.exRest>0?"pos":""],
+    ["Plus 40€ / Nav.52",`${s.n40*40}€ · ${s.nav} rel.`,s.n40>0?"pos":""]
+  ].forEach(([lb,v,cl])=>{const d=document.createElement("div");d.className=`met ${cl}`;const sm=document.createElement("small");sm.textContent=lb;const st=document.createElement("strong");st.textContent=v;d.append(sm,st);g.appendChild(d)});
   const vb=$("vbox");vb.replaceChildren();
-  const inf=document.createElement("div");
-  inf.textContent=s.shM?`Vacaciones: ${s.b6} bloque(s) 6V+8D (${s.b6*13} cont.) + ${s.sV} V en D4 = ${s.vC}/25 contables.${s.res6V>0?" (6 j. reservadas hasta bloque 6V)":""}`:`Vacaciones: ${s.vD} / 25 días laborables.`;
-  const pl=document.createElement("div");pl.className="pills";
-  MSHORT.forEach((ms,i)=>{const p=document.createElement("div");p.className=`pill ${s.vMon[i]>0?"done":""}`;p.textContent=`${ms}:${s.vMon[i]}`;pl.appendChild(p)});
+  const inf=document.createElement("div");inf.textContent=s.shM?`Vacaciones: ${s.b6} bloque(s) 6V+8D (${s.b6*13} cont.) + ${s.sV} V en D4 = ${s.vC}/25 contables.${s.res6V>0?" (6 j. reservadas hasta bloque 6V)":""}`:`Vacaciones: ${s.vD} / 25 días laborables.`;
+  const pl=document.createElement("div");pl.className="pills";MSHORT.forEach((ms,i)=>{const p=document.createElement("div");p.className=`pill ${s.vMon[i]>0?"done":""}`;p.textContent=`${ms}:${s.vMon[i]}`;pl.appendChild(p)});
   vb.append(inf,pl);
   const nxt=nextYearLetterInfo(state.active,state.year);if(nxt){const ct=document.createElement("div");ct.className="cont";ct.textContent=nxt;vb.appendChild(ct)}
 }
@@ -359,10 +316,10 @@ function mGrid(m){
   ["L","M","X","J","V","S","D"].forEach(w=>{const e=document.createElement("div");e.className="wk";e.textContent=w;g.appendChild(e)});
   const off=(new Date(yr,m,1).getDay()+6)%7;for(let i=0;i<off;i++)g.appendChild(document.createElement("span"));
   for(let d=1;d<=days;d++){
-    const id=did(yr,m,d),b=baseOf(state.active,yr,m,d,l.startOffset),sh=shiftOf(state.active,id,yr,m,d),hol=!!hMap[id],ex=getEx(l.extras[id]),rw=(b==="D"||b==="F")&&WORK.has(sh),p4=!!l.plus40[id];
+    const id=did(yr,m,d),b=baseOf(state.active,yr,m,d,l.startOffset),sh=shiftOf(state.active,id,yr,m,d),hol=!!hMap[id],ex=getEx(l.extras[id]),rw=(b==="D"||b==="F")&&WORK.has(sh),rk=(l.restTypes||{})[id]||"extra",p4=!!l.plus40[id];
     const c=document.createElement("button");c.type="button";c.className=`day s-${sh}${hol?" hol":""}`;
     const n=document.createElement("span");n.textContent=d;const cd=document.createElement("span");cd.className="cd";cd.textContent=sh;c.append(n,cd);
-    if(rw||ex.mins>0||p4){const tg=document.createElement("span");tg.className="tag";const kd=findPayMode(ex.mode).kind;tg.textContent=[rw?"+Desc":"",ex.mins>0?fEx(ex.mins)+(kd!=="pay"?"d":""):"",p4?"40€":""].filter(Boolean).join(" ");c.appendChild(tg)}
+    if(rw||ex.mins>0||p4){const tg=document.createElement("span");tg.className="tag";const kd=findPayMode(ex.mode).kind,rT=rw?(rk==="devBD"?"DevBD":rk==="devDF"?"DevDF":"+Desc"):"";tg.textContent=[rT,ex.mins>0?fEx(ex.mins)+(kd==="rest"||kd==="rest1"?"d":""):"",p4?"40€":""].filter(Boolean).join(" ");c.appendChild(tg)}
     if(l.notes[id]||l.licReasons[id]){const dt=document.createElement("span");dt.className="dot";c.appendChild(dt)}
     c.onclick=()=>onDay(id,m,d);g.appendChild(c);
   }
@@ -376,20 +333,27 @@ function fillDetailSelects(){
 function openDet(id,m,d){
   const l=cur(),yr=state.year,b=baseOf(state.active,yr,m,d,l.startOffset);ed={id,m,d};fillDetailSelects();
   $("dTitle").textContent=`${d} de ${MONTHS[m]} ${yr} (${state.active})`;$("dBase").textContent=`Turno base: ${b}`;
-  $("dShift").value=l.overrides[id]||"BASE";$("dLicR").value=l.licReasons[id]||"";
+  $("dShift").value=l.overrides[id]||"BASE";$("dRestType").value=(l.restTypes||{})[id]||"extra";$("dLicR").value=l.licReasons[id]||"";
   const ex=getEx(l.extras[id]);$("dExH").value=Math.floor(ex.mins/60);$("dExM").value=ex.mins%60;
   $("dExMode").value=findPayMode(ex.mode).id;$("dPlus40").value=l.plus40[id]?"1":"0";$("dNote").value=l.notes[id]||"";
   updWarn();$("dpanel").style.display="block";
 }
-function updWarn(){if(!ed)return;const b=baseOf(state.active,state.year,ed.m,ed.d,cur().startOffset),ch=$("dShift").value,a=ch==="BASE"?b:ch;$("rWarn").style.display=((b==="D"||b==="F")&&WORK.has(a))?"inline-block":"none"}
-$("dShift").onchange=updWarn;
+function updWarn(){
+  if(!ed)return;
+  const b=baseOf(state.active,state.year,ed.m,ed.d,cur().startOffset),ch=$("dShift").value,a=ch==="BASE"?b:ch,isRW=(b==="D"||b==="F")&&WORK.has(a);
+  $("dRestBox").style.display=isRW?"block":"none";const w=$("rWarn");
+  if(isRW){w.textContent=$("dRestType").value==="extra"?"Venir en descanso: suma +1 jornada al total.":"Devolución de Bolsa/Formación: salda 1 jornada debida.";w.style.display="inline-block"}
+  else if(a==="BD"||a==="DF"){w.textContent="Este día se libra pero la jornada anual sigue pendiente (debes devolverlo trabajando).";w.style.display="inline-block"}
+  else w.style.display="none";
+}
+$("dShift").onchange=updWarn;$("dRestType").onchange=updWarn;
 function onDay(id,m,d){
   const l=cur(),yr=state.year,hMap=holsObj(yr),b=baseOf(state.active,yr,m,d,l.startOffset),c=shiftOf(state.active,id,yr,m,d);
   if(tool==="DETAIL"){openDet(id,m,d);return}
   if(tool==="HOL"){if(hMap[id])delete hMap[id];else hMap[id]="Festivo local"}
   else if(tool==="VBLOCK"){if(!isSh(state.active))return alert("Solo para A–E.");const p=cyclePos(yr,m,d,l.startOffset);if(p>5)return alert("Toca día de trabajo.");for(let k=0;k<6;k++){const t=addD(yr,m,d,k-p);if(t.y===yr)l.overrides[did(yr,t.m,t.d)]="V"}}
   else if(tool==="AJ"||tool==="BD"||tool==="DF"){if(c===tool)delete l.overrides[id];else if(!WORK.has(b))return alert("Solo sobre día de trabajo.");else l.overrides[id]=tool}
-  else if(tool==="BASE"){delete l.overrides[id];delete l.extras[id];delete l.notes[id];delete l.plus40[id];delete l.licReasons[id]}
+  else if(tool==="BASE"){delete l.overrides[id];delete l.extras[id];delete l.notes[id];delete l.plus40[id];delete l.licReasons[id];delete l.restTypes[id]}
   else{if(tool===b)delete l.overrides[id];else l.overrides[id]=tool}
   save();renderAll();
 }
@@ -414,12 +378,12 @@ function drawMonthCanvas(ctx,m,x,y,w,h,big){
   ctx.fillStyle="#64748b";ctx.font=`bold ${big?18:11}px sans-serif`;["L","M","X","J","V","S","D"].forEach((d,i)=>ctx.fillText(d,x+i*cw+cw/2-5,top+14));
   for(let d=1;d<=days;d++){
     const idx=off+d-1,col=idx%7,row=Math.floor(idx/7),cx=x+col*cw+2,cy=top+wkH+row*ch+2,bw=cw-4,bh=ch-4;
-    const id=did(yr,m,d),b=baseOf(state.active,yr,m,d,l.startOffset),sh=shiftOf(state.active,id,yr,m,d);
+    const id=did(yr,m,d),b=baseOf(state.active,yr,m,d,l.startOffset),sh=shiftOf(state.active,id,yr,m,d),rk=(l.restTypes||{})[id]||"extra";
     const hol=!!hMap[id],ex=getEx(l.extras[id]),rw=(b==="D"||b==="F")&&WORK.has(sh),p4=!!l.plus40[id];
     ctx.fillStyle=COLORS[sh]||"#e2e8f0";ctx.fillRect(cx,cy,bw,bh);ctx.strokeStyle=hol?"#dc2626":"#cbd5e1";ctx.lineWidth=hol?(big?3:2):1;ctx.strokeRect(cx,cy,bw,bh);
     ctx.fillStyle="#183449";ctx.font=`bold ${big?20:11}px sans-serif`;ctx.fillText(String(d),cx+5,cy+(big?22:12));
     ctx.font=`bold ${big?24:12}px sans-serif`;ctx.fillText(sh,cx+bw/2-(sh.length>1?(big?14:8):(big?7:4)),cy+bh/2+(big?10:6));
-    if(rw||ex.mins>0||p4){const tg=[rw?"+D":"",ex.mins>0?fEx(ex.mins):"",p4?"40€":""].filter(Boolean).join(" ");ctx.fillStyle="#854d0e";ctx.font=`bold ${big?13:8}px sans-serif`;ctx.fillText(tg,cx+5,cy+bh-(big?7:3))}
+    if(rw||ex.mins>0||p4){const tg=[rw?(rk==="devBD"?"DBD":rk==="devDF"?"DDF":"+D"):"",ex.mins>0?fEx(ex.mins):"",p4?"40€":""].filter(Boolean).join(" ");ctx.fillStyle="#854d0e";ctx.font=`bold ${big?13:8}px sans-serif`;ctx.fillText(tg,cx+5,cy+bh-(big?7:3))}
     if(l.notes[id]||l.licReasons[id]){ctx.fillStyle="#0f172a";ctx.beginPath();ctx.arc(cx+bw-7,cy+8,big?4:2.5,0,7);ctx.fill()}
   }
 }
@@ -441,15 +405,15 @@ function exportPDF(mode){
   const cv=document.createElement("canvas");cv.width=CW;cv.height=CH;const ctx=cv.getContext("2d");
   ctx.fillStyle="#ffffff";ctx.fillRect(0,0,CW,CH);ctx.fillStyle="#173d56";ctx.fillRect(36,28,CW-72,72);
   ctx.fillStyle="#ffffff";ctx.font="bold 28px sans-serif";ctx.fillText(mode==="year"?`Cuadrantes en Atlantic Copper · ${yr}`:`Cuadrantes en Atlantic Copper · ${MONTHS[mI]} ${yr}`,54,60);
-  ctx.font="17px sans-serif";ctx.fillText(`Perfil: ${state.active} | Alias: ${l.alias} | Teóricas: ${s.teo} | Real: ${s.real} j. (${fHM(s.hTurnos)}) | Obj.: ${tD} j. | Dif.: ${fHM(s.diff)} | V: ${s.vC}/25 | AJ: ${s.aj}/${s.ajTot} | Pagar: ${fHM(s.exPay)} | Disfr.: ${fHM(s.exRest)}`,54,88);
+  ctx.font="17px sans-serif";ctx.fillText(`Perfil: ${state.active} | Alias: ${l.alias} | Teóricas: ${s.teo} | Real: ${s.real} j. (${fHM(s.hTurnos)}) | Obj.: ${tD} j. | Dif.: ${fHM(s.diff)} | V: ${s.vC}/25 | AJ: ${s.aj}/${s.ajTot} | BD deb.: ${fHM(s.bdDebRest)} | DF deb.: ${fHM(s.dfDebRest)}`,54,88);
   if(mode==="year"){const gw=(CW-72-45)/4,gh=(CH-150-36)/3;for(let m=0;m<12;m++)drawMonthCanvas(ctx,m,36+(m%4)*(gw+15),116+Math.floor(m/4)*(gh+18),gw,gh,false)}
   else{
     drawMonthCanvas(ctx,mI,40,120,CW-80,760,true);
     let y=910;ctx.fillStyle="#173d56";ctx.font="bold 22px sans-serif";ctx.fillText(`Incidencias, extras, licencias y notas — ${MONTHS[mI]}`,40,y);y+=30;
     ctx.font="17px sans-serif";ctx.fillStyle="#183449";const days=new Date(yr,mI+1,0).getDate();let any=false;
     for(let d=1;d<=days;d++){
-      const id=did(yr,mI,d),b=baseOf(state.active,yr,mI,d,l.startOffset),a=shiftOf(state.active,id,yr,mI,d),ex=getEx(l.extras[id]),nt=l.notes[id]||"",lr=l.licReasons[id]||"",hol=hMap[id],p4=!!l.plus40[id];
-      if(a!==b||ex.mins>0||nt||lr||hol||p4){any=true;const fl=[];if(hol)fl.push(`Festivo (${hol})`);if((b==="D"||b==="F")&&WORK.has(a))fl.push("Venido en descanso");else if(a!==b)fl.push("Cambio");if(lr)fl.push(`Lic.: ${lr}`);if(p4)fl.push("Plus 40€");if(nt)fl.push(nt);const exT=ex.mins>0?` | Extras: ${fHM(ex.mins)} (${findPayMode(ex.mode).lbl})`:"";if(y<CH-60){ctx.fillText(`• ${String(d).padStart(2,"0")}/${String(mI+1).padStart(2,"0")}: ${b} → ${a}${exT}${fl.length?" | "+fl.join(" · "):""}`,48,y);y+=26}}
+      const id=did(yr,mI,d),b=baseOf(state.active,yr,mI,d,l.startOffset),a=shiftOf(state.active,id,yr,mI,d),ex=getEx(l.extras[id]),nt=l.notes[id]||"",lr=l.licReasons[id]||"",rk=(l.restTypes||{})[id]||"extra",hol=hMap[id],p4=!!l.plus40[id];
+      if(a!==b||ex.mins>0||nt||lr||hol||p4){any=true;const fl=[];if(hol)fl.push(`Festivo (${hol})`);if((b==="D"||b==="F")&&WORK.has(a))fl.push(rk==="devBD"?"Devolución Bolsa":rk==="devDF"?"Devolución Form.":"Venido en descanso");else if(a!==b)fl.push("Cambio");if(lr)fl.push(`Lic.: ${lr}`);if(p4)fl.push("Plus 40€");if(nt)fl.push(nt);const exT=ex.mins>0?` | Horas: ${fHM(ex.mins)} (${findPayMode(ex.mode).lbl})`:"";if(y<CH-60){ctx.fillText(`• ${String(d).padStart(2,"0")}/${String(mI+1).padStart(2,"0")}: ${b} → ${a}${exT}${fl.length?" | "+fl.join(" · "):""}`,48,y);y+=26}}
     }
     if(!any)ctx.fillText("Sin incidencias ni notas en este mes.",48,y);
   }
@@ -464,8 +428,8 @@ function renderAll(){renderLetters();renderSummary();renderCal();renderCustomMan
 
 $("ySel").onchange=()=>{const oldYr=state.year,newYr=Number($("ySel").value);if(Number(state.g.autoSwitchYear)!==0)state.active=nextLetterOnYearChange(state.active,oldYr,newYr);state.year=newYr;MODES.forEach(m=>ensureYearInited(m,state.year));$("dpanel").style.display="none";save();syncCfg();renderAll()};
 $("pMon").onclick=()=>exportPDF("month");$("pYear").onclick=()=>exportPDF("year");
-$("dSave").onclick=()=>{if(!ed)return;const l=cur(),{id,m,d}=ed,b=baseOf(state.active,state.year,m,d,l.startOffset),ch=$("dShift").value;if(ch==="BASE"||ch===b)delete l.overrides[id];else l.overrides[id]=ch;const lr=$("dLicR").value;if(lr)l.licReasons[id]=lr;else delete l.licReasons[id];const ex=(Math.max(0,Number($("dExH").value)||0)*60)+Math.max(0,Math.min(59,Number($("dExM").value)||0));if(ex>0)l.extras[id]={mins:ex,mode:$("dExMode").value};else delete l.extras[id];if($("dPlus40").value==="1")l.plus40[id]=true;else delete l.plus40[id];const nt=$("dNote").value.trim();if(nt)l.notes[id]=nt;else delete l.notes[id];save();$("dpanel").style.display="none";renderAll()};
-$("dClear").onclick=()=>{if(!ed)return;const l=cur();["overrides","extras","notes","plus40","licReasons"].forEach(k=>delete l[k][ed.id]);save();$("dpanel").style.display="none";renderAll()};
+$("dSave").onclick=()=>{if(!ed)return;const l=cur(),{id,m,d}=ed,b=baseOf(state.active,state.year,m,d,l.startOffset),ch=$("dShift").value,a=ch==="BASE"?b:ch;if(ch==="BASE"||ch===b)delete l.overrides[id];else l.overrides[id]=ch;if((b==="D"||b==="F")&&WORK.has(a))l.restTypes[id]=$("dRestType").value;else delete l.restTypes[id];const lr=$("dLicR").value;if(lr)l.licReasons[id]=lr;else delete l.licReasons[id];const ex=(Math.max(0,Number($("dExH").value)||0)*60)+Math.max(0,Math.min(59,Number($("dExM").value)||0));if(ex>0)l.extras[id]={mins:ex,mode:$("dExMode").value};else delete l.extras[id];if($("dPlus40").value==="1")l.plus40[id]=true;else delete l.plus40[id];const nt=$("dNote").value.trim();if(nt)l.notes[id]=nt;else delete l.notes[id];save();$("dpanel").style.display="none";renderAll()};
+$("dClear").onclick=()=>{if(!ed)return;const l=cur();["overrides","extras","notes","plus40","licReasons","restTypes"].forEach(k=>delete l[k][ed.id]);save();$("dpanel").style.display="none";renderAll()};
 $("dClose").onclick=()=>{$("dpanel").style.display="none"};
 $("vMon").onclick=()=>{vmode="month";$("vMon").className="acttab";$("vYear").className="sec";renderCal()};
 $("vYear").onclick=()=>{vmode="year";$("vYear").className="acttab";$("vMon").className="sec";renderCal()};
@@ -477,7 +441,7 @@ $("b1712").onclick=()=>{state.g.targetMins=1712*60+15;syncCfg();save();renderAll
 $("hAdd").onclick=()=>{const dt=$("hDate").value,nm=$("hName").value.trim()||"Festivo local";if(!dt)return;const yr=Number(dt.slice(0,4));holsObj(yr)[dt]=nm;$("hName").value="";if(yr!==state.year)state.year=yr;save();renderAll()};
 $("lrAdd").onclick=()=>{const v=$("lrName").value.trim();if(!v)return;state.g.licReasons.push(v);$("lrName").value="";save();renderCustomManagers()};
 $("pmAdd").onclick=()=>{const lbl=$("pmName").value.trim(),kind=$("pmKind").value;if(!lbl)return;state.g.payModes.push({id:"pm_"+Date.now(),lbl,kind});$("pmName").value="";save();renderCustomManagers()};
-$("bRst").onclick=()=>{const p=`${state.year}-`;if(confirm(`¿Borrar cambios de ${state.active} en ${state.year}?`)){const l=cur();["overrides","extras","notes","plus40","licReasons"].forEach(k=>Object.keys(l[k]).forEach(id=>{if(id.startsWith(p))delete l[k][id]}));l.inited[state.year]=false;ensureYearInited(state.active,state.year);save();renderAll()}};
+$("bRst").onclick=()=>{const p=`${state.year}-`;if(confirm(`¿Borrar cambios de ${state.active} en ${state.year}?`)){const l=cur();["overrides","extras","notes","plus40","licReasons","restTypes"].forEach(k=>Object.keys(l[k]).forEach(id=>{if(id.startsWith(p))delete l[k][id]}));l.inited[state.year]=false;ensureYearInited(state.active,state.year);save();renderAll()}};
 $("bExp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download=`cuadrante-AC-${state.year}.json`;a.click()};
 $("bImp").onclick=()=>$("fImp").click();
 $("fImp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(p&&p.letters){state=p;save();syncCfg();renderAll()}}catch{alert("JSON no válido")}};r.readAsText(f)};
